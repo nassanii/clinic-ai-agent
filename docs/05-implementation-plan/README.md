@@ -22,7 +22,7 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 | [Sprint 1 · WhatsApp in and out](https://github.com/nassanii/clinic-ai-agent/milestone/2) | 14 Dec 2026 – 20 Dec 2026 | A real WhatsApp message reaches our server, is stored once, and gets a reply. | Message the test number on WhatsApp → the message is saved → a fixed reply comes back. | #10–#16 |
 | [Sprint 2 · The agent answers from clinic data](https://github.com/nassanii/clinic-ai-agent/milestone/3) | 21 Dec 2026 – 27 Dec 2026 | The fixed reply becomes the AI agent: it answers in the patient's dialect, with facts only from the clinic's data. | Ask «قديش سعر الليزر لكامل الجسم؟» on WhatsApp → the agent answers with the real price and the active offer. | #17–#24 |
 | [Sprint 3 · Knowledge base (RAG)](https://github.com/nassanii/clinic-ai-agent/milestone/4) | 28 Dec 2026 – 3 Jan 2027 | The agent answers from the clinic's own files and FAQs, and says «ما بعرف» instead of inventing. | Upload a preparation PDF → ask about it on WhatsApp → grounded answer; an unknown question is recorded. | #25–#30 |
-| [Sprint 4 · Booking on WhatsApp](https://github.com/nassanii/clinic-ai-agent/milestone/5) | 4 Jan 2027 – 10 Jan 2027 | A patient books a real appointment from the first message, and only after tapping «تأكيد». | The S-22 flow works end to end: price → day → slot list → «لمين الموعد؟» → summary → تأكيد → LM-xxxx. | #31–#37 |
+| [Sprint 4 · Booking on WhatsApp](https://github.com/nassanii/clinic-ai-agent/milestone/5) | 4 Jan 2027 – 10 Jan 2027 | A patient books a real appointment from the first message, and only after tapping «تأكيد». | The S-22 flow works end to end: price → day → slot list → «لمين الموعد؟» → summary → تأكيد → LM-xxxx. | #31–#37, #97 |
 | [Sprint 5 · Log in and see it in the dashboard](https://github.com/nassanii/clinic-ai-agent/milestone/6) | 11 Jan 2027 – 17 Jan 2027 | Close the core loop: what happens on WhatsApp shows up in the dashboard for the right people. | Reem signs up, invites Sara; both see the WhatsApp conversations and today's bookings. ⭐ Portfolio demo point. | #38–#43 |
 | ⭐ | | **Portfolio demo point** (end of Sprint 5) | WhatsApp → agent → booking → dashboard works end to end. Good moment to start applying for jobs. | |
 | [Sprint 6 · Safety and handoff](https://github.com/nassanii/clinic-ai-agent/milestone/7) | 18 Jan 2027 – 24 Jan 2027 | The agent knows when to stop: emergencies, medical questions and «بدي موظف» reach a human who can take over. | An emergency message gets the fixed reply before any LLM call and lights the red bar; Sara takes over and replies from the dashboard. | #44–#49 |
@@ -34,7 +34,7 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 | 🚩 | | **MVP line** | Everything above is the MVP: all SRS *Must* requirements and the definition of done (SRS §8). Everything below builds on top of it. | |
 | [Sprint 12 · Voice, media and delivery status](https://github.com/nassanii/clinic-ai-agent/milestone/13) | 1 Mar 2027 – 7 Mar 2027 | First increment on top of the MVP: the agent handles voice notes, images and unsupported types. | A voice note is understood and repeated back; images are stored for staff; message ticks show delivery. | #77–#80 |
 | [Sprint 13 · Insights and manual bookings](https://github.com/nassanii/clinic-ai-agent/milestone/14) | 8 Mar 2027 – 14 Mar 2027 | The clinic learns from the data: analytics, action-needed list, unanswered questions, attendance. | Overview shows each number next to the clinic's usual range; staff book walk-ins and mark attendance. | #81–#85 |
-| [Sprint 14 · Platform admin and AI quality](https://github.com/nassanii/clinic-ai-agent/milestone/15) | 15 Mar 2027 – 21 Mar 2027 | Run the platform: admin view, offers and retention settings, and better AI quality and cost. | Admin sees clinics, errors and AI cost without patient data; evals judge tone, and prompt caching cuts cost. | #86–#91 |
+| [Sprint 14 · Platform admin and AI quality](https://github.com/nassanii/clinic-ai-agent/milestone/15) | 15 Mar 2027 – 21 Mar 2027 | Run the platform: admin view, offers and retention settings, and better AI quality and cost. | Admin sees clinics, errors and AI cost without patient data; evals judge tone, and prompt caching cuts cost. | #86–#91, #98 |
 | [Phase 2 · Later](https://github.com/nassanii/clinic-ai-agent/milestone/16) | later | Planned after the pilot (SRS §7.2). Not scheduled. | — | #92–#96 |
 
 ## Sprint details
@@ -115,6 +115,7 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 - #35 Interactive messages: buttons and lists `area:whatsapp` `must`
 - #36 Confirm tap handled by the system, then the confirmation message `area:booking` `must`
 - #37 Reply check: every price, time and practitioner must match a tool result `area:safety` `must`
+- #97 Audit log: append-only record of agent and staff actions `area:safety` `must`
 
 ### Sprint 5 · Log in and see it in the dashboard
 
@@ -249,6 +250,7 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 - #89 Disconnect WhatsApp `area:whatsapp` `should`
 - #90 LLM-as-judge in the evals `area:safety` `test` `should`
 - #91 Prompt caching for the stable prompt layers `area:agent` `should`
+- #98 Dashboard in English (second language) `area:dashboard` `should`
 
 ### Phase 2 · Later
 
@@ -265,7 +267,7 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 
 | SRS capability | Sprints |
 |---|---|
-| 1 Authentication, team and multi-tenancy | S1 (RLS), S5, S10 (data requests) |
+| 1 Authentication, team and multi-tenancy | S1 (RLS), S4 (audit log), S5, S10 (data requests) |
 | 2 WhatsApp integration and templates | S1, S4, S7, S10 |
 | 3 AI agent with RAG and tool calling | S2, S3, S4, S6, S8 |
 | 4 Clinic knowledge base | S3, S9 |
@@ -275,5 +277,14 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 | 8 Dashboard: overview, conversations, bookings | S5, S6, S10 |
 | 9 Clinic data, agent configuration, playground, go-live checklist | S2 (data), S7, S9, S10 |
 | 10 Medical safety and evaluation set | S2 (harness), S3, S4, S6 |
+
+## Coverage check (6 Dec 2026)
+
+Every ID in the SRS, the SDD, the wireframes and the UI design was checked against the issues:
+
+- **All FR, SAF and BR requirements** have an issue, and every *Must* lands in Sprint 0–11. FR-BK-07 (*Could*) is in Phase 2 on purpose.
+- **All screens S-01 – S-25** are referenced by at least one issue. The wireframes and use cases are covered through the screens and the FRs.
+- **Every NFR** has a task or a measured check (#73 performance, #74 security, #75 setup time, #24 reply length and dialects).
+- **Open questions:** Q1 → #75, Q9 → #5, Q10 → #10 (Tech Provider application starts in Sprint 1).
 
 Dates are targets. If a sprint slips, we move the next milestones; we do not skip the increment.
