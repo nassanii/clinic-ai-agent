@@ -13,7 +13,8 @@ AI agent for clinics (dental, cosmetic, dermatology). Currently targeting 3 clin
 | 2 | Wireframes | `docs/02-wireframes` | ✅ Done (19 sheets, W-00…W-18) |
 | 3 | Software design: use case, class, activity, sequence diagrams, ERD, architecture | `docs/03-software-design` | 📝 SDD v0.3 (AR PDF) |
 | 4 | UI design | `docs/04-ui-design` | ✅ Design language rev B "Yasmin" · ✅ Screens S-01 – S-25 (`UI design.pdf`) |
-| 5 | Coding | `src` | ⬜ |
+| 5 | Implementation plan: 15 one-week sprints, MVP after Sprint 11 | `docs/05-implementation-plan` · [GitHub board](https://github.com/users/nassanii/projects/5) | ✅ Done |
+| 6 | Coding | `src` | ⬜ Starts with Sprint 0 (walking skeleton) |
 
 ## Structure
 
@@ -28,7 +29,8 @@ clinic-ai-agent/
 │   │   ├── activity-diagrams/
 │   │   ├── sequence-diagrams/
 │   │   └── erd/
-│   └── 04-ui-design/           # High-fidelity design
+│   ├── 04-ui-design/           # High-fidelity design
+│   └── 05-implementation-plan/ # Sprints, milestones, MVP line
 ├── knowledge-base/             # Clinic data the agent will search (RAG source)
 │   ├── dental-clinic/
 │   ├── cosmetic-clinic/
