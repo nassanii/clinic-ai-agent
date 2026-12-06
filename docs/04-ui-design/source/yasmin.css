@@ -1,0 +1,181 @@
+/* Yasmin design tokens and components (CLN-UIS-001 rev B). Shared by the design language and the screens. */
+.y{ --canvas:#F4F6F2; --surface:#FFFFFF; --sub:#EEF2EC; --line:#DFE5DD; --line2:#C5CEC4;
+    --tx:#1C2823; --tx2:#52605A; --tx3:#7D8A83;
+    --l50:#E8F2EC; --l100:#CFE5D8; --l300:#8DBFA4; --l500:#2F7D5D; --l600:#24654B; --l700:#1B4F3B;
+    --cr:#B93A28; --crF:#C4402D; --crT:#FCEBE7;
+    --am:#94550A; --amD:#B8730F; --amT:#FCF1DE;
+    --sl:#3A5A85; --slL:#5B7DAA; --slT:#EAF0F7;
+    --pop:0 1px 2px rgba(28,40,35,.06), 0 10px 28px rgba(28,40,35,.10);
+    --duo:#E3EAE4;
+    font-family:"Readex Pro",sans-serif; color:var(--tx); direction:rtl; text-align:right; font-size:14px; line-height:22px; font-weight:400 }
+.y .n{ direction:ltr; unicode-bidi:isolate; white-space:nowrap; font-variant-numeric:tabular-nums }
+.y .t2{ color:var(--tx2) } .y .t3{ color:var(--tx3) }
+.ic{ width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; display:block }
+.ic .d{ fill:var(--duo); stroke:none }
+.ic.s{ width:16px; height:16px } .ic.l{ width:24px; height:24px }
+.jm{ width:18px; height:18px; flex:none; display:block }
+
+/* buttons */
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:7px; height:40px; padding:0 16px; border-radius:10px; font:500 14px/1 "Readex Pro"; white-space:nowrap }
+.btn.pri{ background:var(--l600); color:#fff; --duo:rgba(255,255,255,.2) }
+.btn.ton{ background:var(--l50); color:var(--l700); --duo:var(--l100) }
+.btn.out{ background:var(--surface); box-shadow:inset 0 0 0 1px var(--line2); color:var(--tx) }
+.btn.gh{ color:var(--tx2) }
+.btn.dan{ background:var(--crF); color:#fff; --duo:rgba(255,255,255,.2) }
+.btn.dns{ background:var(--crT); color:var(--cr) }
+.btn.dis{ background:var(--sub); color:var(--tx3) }
+.btn.sm{ height:32px; padding:0 12px; border-radius:8px; font-size:13px; gap:6px }
+.btn.lg{ height:48px; padding:0 20px; border-radius:12px; font-size:15.5px }
+.btn.ico{ width:40px; padding:0 } .btn.sm.ico{ width:32px }
+
+/* tags */
+.tag{ display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 9px; border-radius:6px; font:500 12.5px/1 "Readex Pro"; white-space:nowrap; flex:none }
+.tag i{ width:6px; height:6px; border-radius:50%; background:currentColor; flex:none }
+.tag.urg{ background:var(--crT); color:var(--cr) } .tag.urgS{ background:var(--crF); color:#fff }
+.tag.wt{ background:var(--amT); color:var(--am) } .tag.wt i{ background:var(--amD) }
+.tag.ok{ background:var(--l50); color:var(--l700) } .tag.ok i{ background:var(--l500) }
+.tag.inf{ background:var(--slT); color:var(--sl) }
+.tag.neu{ background:var(--sub); color:var(--tx2) }
+.tag.ai{ background:var(--l50); color:var(--l700); padding:0 8px 0 9px; gap:5px }
+.tag.ai .jm{ width:15px; height:15px }
+
+/* waiting timer: signature 3 */
+.tmr{ display:inline-flex; align-items:center; gap:4px; font:500 12.5px/1 "Readex Pro"; white-space:nowrap; flex:none }
+.tmr .ic{ width:15px; height:15px }
+.tmr.a{ color:var(--tx2) } .tmr.b{ color:var(--am) } .tmr.c{ color:var(--cr) }
+
+/* fields */
+.fld .lab{ display:block; font:500 13px/18px "Readex Pro"; color:var(--tx2); margin-bottom:6px }
+.fld .box{ display:flex; align-items:center; justify-content:space-between; gap:8px; height:42px; padding:0 13px; border-radius:10px; background:var(--surface); box-shadow:inset 0 0 0 1px var(--line2); font-size:14.5px }
+.fld.on .box{ box-shadow:inset 0 0 0 1.5px var(--l600), 0 0 0 3px var(--l100) }
+.fld.bad .box{ box-shadow:inset 0 0 0 1.5px var(--cr), 0 0 0 3px var(--crT) }
+.fld .box.ph{ color:var(--tx3) }
+.fld .help{ font-size:12.5px; line-height:18px; color:var(--tx2); margin-top:6px; display:flex; gap:5px; align-items:flex-start }
+.fld.bad .help{ color:var(--cr) }
+.fld .box.area{ display:block; height:auto; min-height:56px; align-items:flex-start; padding:10px 13px; line-height:22px }
+.fld .suf{ color:var(--tx3); font-size:13px }
+
+/* switch, check, segmented, tabs */
+.sw2{ position:relative; display:block; width:40px; height:24px; border-radius:12px; background:var(--line2); flex:none }
+.sw2::after{ content:""; position:absolute; right:3px; top:3px; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.2) }
+.sw2.on{ background:var(--l600) } .sw2.on::after{ right:19px }
+.chk{ width:20px; height:20px; border-radius:6px; box-shadow:inset 0 0 0 1.5px var(--line2); background:var(--surface); display:grid; place-items:center; flex:none }
+.chk.on{ background:var(--l600); box-shadow:none; color:#fff } .chk .ic{ width:14px; height:14px; stroke-width:2.4 }
+.rad{ width:20px; height:20px; border-radius:50%; box-shadow:inset 0 0 0 1.5px var(--line2); background:var(--surface); flex:none }
+.rad.on{ box-shadow:inset 0 0 0 6px var(--l600) }
+.seg{ display:inline-flex; background:var(--sub); border-radius:10px; padding:3px; gap:2px }
+.seg div{ height:30px; padding:0 12px; border-radius:8px; display:flex; align-items:center; gap:6px; font:500 13px/1 "Readex Pro"; color:var(--tx2); white-space:nowrap }
+.seg div.on{ background:var(--surface); color:var(--tx); box-shadow:0 1px 2px rgba(28,40,35,.10), 0 0 0 1px var(--line) }
+.seg .c{ font-size:11.5px; color:var(--tx3) } .seg .c.r{ color:var(--cr); font-weight:600 }
+.tabs{ display:flex; gap:24px; border-bottom:1px solid var(--line) }
+.tabs div{ position:relative; padding:10px 0 12px; font:500 14px/18px "Readex Pro"; color:var(--tx2); white-space:nowrap }
+.tabs div.on{ color:var(--l700) }
+.tabs div.on::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:3px; border-radius:3px 3px 0 0; background:var(--l600) }
+
+/* app chrome (laptop) */
+.lap{ background:#E9EDE7; border-radius:12px; overflow:hidden; box-shadow:0 0 0 1px #C5CEC4, 0 18px 40px rgba(28,40,35,.12) }
+.lap .bar{ height:36px; display:flex; align-items:center; gap:8px; padding:0 14px; background:#E9EDE7; direction:ltr }
+.lap .bar i{ width:11px; height:11px; border-radius:50%; background:#CBD3CA }
+.lap .bar .url{ margin:0 auto; width:360px; height:22px; border-radius:6px; background:#F7F9F6; font:400 11.5px/22px "Readex Pro"; color:#7D8A83; text-align:center }
+.app{ display:flex; background:var(--canvas); overflow:hidden; position:relative }
+.side{ width:224px; flex:none; background:var(--surface); border-left:1px solid var(--line); display:flex; flex-direction:column; padding:18px 14px 14px }
+.org{ display:flex; align-items:center; gap:10px; padding:2px 6px 20px }
+.org .lg{ width:34px; height:34px; border-radius:10px; background:var(--l600); color:#fff; display:grid; place-items:center; font:600 16px/1 "Readex Pro"; flex:none }
+.org b{ display:block; font-weight:600; font-size:14.5px; line-height:19px } .org small{ display:block; font-size:12px; line-height:16px; color:var(--tx2) }
+.nav{ display:flex; align-items:center; gap:11px; height:40px; padding:0 11px; border-radius:10px; font:400 14.5px/1 "Readex Pro"; color:var(--tx2); margin-bottom:2px }
+.nav .bd{ margin-inline-start:auto; min-width:22px; height:20px; padding:0 6px; border-radius:10px; font:600 11.5px/20px "Readex Pro"; text-align:center }
+.nav .bd.r{ background:var(--crF); color:#fff } .nav .bd.g{ background:var(--sub); color:var(--tx2) }
+.nav.on{ background:var(--l50); color:var(--l700); font-weight:500; --duo:var(--l100) }
+.navft{ margin-top:auto; display:flex; flex-direction:column; gap:10px }
+.agent{ display:flex; align-items:center; gap:8px; padding:10px; border-radius:12px; background:var(--l50) }
+.agent .jm{ width:22px !important; height:22px !important }
+.agent b{ display:block; white-space:nowrap; font-weight:500; font-size:13px; line-height:18px; color:var(--l700) } .agent small{ display:block; white-space:nowrap; font-size:11.5px; line-height:16px; color:var(--tx2) }
+.me{ display:flex; align-items:center; gap:9px; padding:4px 6px; font-size:13px; color:var(--tx2) }
+.av{ width:36px; height:36px; border-radius:50%; background:var(--sub); color:var(--tx2); display:grid; place-items:center; font:500 13.5px/1 "Readex Pro"; flex:none }
+.av.s{ width:28px; height:28px; font-size:12px }
+.av.u{ background:var(--crT); color:var(--cr) } .av.w{ background:var(--amT); color:var(--am) } .av.g{ background:var(--l50); color:var(--l700) }
+.main{ flex:1; min-width:0; display:flex; flex-direction:column }
+.urgbar{ display:flex; align-items:center; gap:12px; height:48px; padding:0 18px; background:var(--crT); color:var(--tx); font-size:14px; border-bottom:1px solid #F4D2CB; flex:none }
+.urgbar .ic{ color:var(--cr) } .urgbar b{ font-weight:600; color:var(--cr) }
+.pane{ background:var(--surface); display:flex; flex-direction:column; min-width:0 }
+.ph{ padding:16px 18px 12px; border-bottom:1px solid var(--line) }
+.ph h3{ margin:0; font:600 19px/26px "Readex Pro" }
+
+/* conversation list */
+.row{ position:relative; display:flex; gap:11px; padding:12px 16px; border-bottom:1px solid var(--line) }
+.row .bdy{ flex:1; min-width:0 }
+.row .l1{ display:flex; align-items:center; gap:8px }
+.row .l1 b{ flex:1; min-width:0; font-weight:500; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.row .l1 .tm{ font-size:12px; color:var(--tx3) }
+.row .l2{ font-size:13px; line-height:19px; color:var(--tx2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:1px }
+.row .l3{ display:flex; align-items:center; gap:8px; margin-top:7px }
+.row.sel{ background:#F2F7F3 } .row.sel::before{ content:""; position:absolute; right:0; top:10px; bottom:10px; width:3px; border-radius:3px 0 0 3px; background:var(--l600) }
+.row.done b, .row.done .l2{ color:var(--tx3) }
+
+/* thread */
+.thr{ flex:1; padding:18px 22px; display:flex; flex-direction:column; gap:12px; overflow:hidden; background:var(--canvas) }
+.msg{ max-width:74%; position:relative }
+.msg .bb{ padding:10px 14px 8px; border-radius:16px; font-size:14.5px; line-height:23px }
+.msg .who{ display:flex; align-items:center; gap:6px; font:500 12.5px/16px "Readex Pro"; margin-bottom:4px }
+.msg .tt{ font-size:11.5px; line-height:14px; color:var(--tx3); margin-top:4px; text-align:left }
+.msg.pt{ align-self:flex-start } .msg.pt .bb{ background:var(--surface); box-shadow:inset 0 0 0 1px var(--line); border-top-right-radius:5px }
+.msg.ai{ align-self:flex-end } .msg.ai .bb{ background:var(--l50); box-shadow:inset 0 0 0 1px var(--l100); border-top-left-radius:5px } .msg.ai .who{ color:var(--l700) }
+.msg.st{ align-self:flex-end } .msg.st .bb{ background:var(--sub); border-top-left-radius:5px } .msg.st .who{ color:var(--tx) }
+.evt{ align-self:center; display:flex; align-items:center; gap:6px; height:28px; padding:0 12px; border-radius:14px; background:var(--surface); box-shadow:inset 0 0 0 1px var(--line); font-size:12.5px; color:var(--tx2) }
+.evt .ic{ width:15px; height:15px }
+.day{ align-self:center; font:500 12px/16px "Readex Pro"; color:var(--tx3) }
+.hand{ align-self:stretch; background:var(--surface); border-radius:14px; box-shadow:inset 0 0 0 1px var(--line); padding:14px 16px }
+.hand .hh{ display:flex; align-items:center; gap:8px; font:600 14px/20px "Readex Pro" }
+.aisum{ margin-top:10px; background:var(--l50); border-radius:10px; padding:10px 12px; font-size:13.5px; line-height:22px }
+.aisum .h{ display:flex; align-items:center; gap:6px; font:500 12.5px/16px "Readex Pro"; color:var(--l700); margin-bottom:3px }
+.comp{ border-top:1px solid var(--line); background:var(--surface); padding:12px 18px 14px; display:flex; flex-direction:column; gap:10px; flex:none }
+.win{ display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--sl) }
+.win .mtr{ width:90px; height:5px; border-radius:3px; background:var(--slT); overflow:hidden } .win .mtr i{ display:block; height:100%; background:var(--slL); border-radius:3px }
+
+/* bookings board */
+.slotc{ position:absolute; border-radius:10px; background:var(--surface); box-shadow:inset 0 0 0 1px var(--line); padding:7px 12px 7px 8px; overflow:hidden; font-size:12.5px; line-height:17px }
+.slotc::before{ content:""; position:absolute; right:0; top:0; bottom:0; width:4px; background:var(--c, var(--l500)) }
+.slotc b{ display:block; font-weight:500; font-size:13px; line-height:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.slotc .t2{ white-space:nowrap }
+.slotc .jm{ position:absolute; left:7px; top:7px; width:15px; height:15px }
+.slotc.pend{ box-shadow:inset 0 0 0 1.5px var(--line2); background:repeating-linear-gradient(135deg,#fff 0 6px,#F3F6F2 6px 12px); --c:var(--line2) }
+.slotc.nos{ --c:var(--crF) } .slotc.att{ --c:var(--l300); background:#FAFCFA } .slotc.wt{ --c:var(--amD) }
+.blk{ position:absolute; border-radius:10px; background:repeating-linear-gradient(135deg,var(--sub) 0 5px,transparent 5px 10px); box-shadow:inset 0 0 0 1px var(--line); display:grid; place-items:center; font-size:12px; color:var(--tx2) }
+.nowln{ position:absolute; left:0; right:0; border-top:2px solid var(--slL); z-index:3 }
+.nowln span{ position:absolute; right:-2px; top:-11px; background:var(--slL); color:#fff; font:500 11px/20px "Readex Pro"; padding:0 7px; border-radius:6px }
+
+/* misc */
+.card{ background:var(--surface); border-radius:14px; box-shadow:inset 0 0 0 1px var(--line) }
+.kv{ display:grid; grid-template-columns:auto 1fr; gap:8px 18px; font-size:13.5px; line-height:20px }
+.kv > span:nth-child(odd){ color:var(--tx2) }
+.toast{ display:flex; align-items:center; gap:10px; height:48px; padding:0 16px 0 8px; border-radius:12px; background:#1C2823; color:#fff; font-size:14px; box-shadow:var(--pop); --duo:rgba(255,255,255,.15) }
+.toast .ic{ color:#8DBFA4 } .toast u{ margin-inline-start:auto; text-decoration:none; font-weight:500; color:#BFE0CC; padding:0 10px }
+.dlg{ background:var(--surface); border-radius:16px; box-shadow:var(--pop), inset 0 0 0 1px var(--line); padding:22px 22px 18px }
+.dlg h4{ margin:0; font:600 18px/26px "Readex Pro" }
+.dlg p{ margin:8px 0 16px; font-size:14px; line-height:22px; color:var(--tx2) }
+.empty{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; padding:22px 16px }
+.empty .em{ width:52px; height:52px; border-radius:16px; background:var(--l50); color:var(--l600); display:grid; place-items:center; --duo:var(--l100) }
+.skel{ display:block; height:12px; border-radius:6px; background:linear-gradient(90deg,var(--sub),#F5F8F4) }
+.report{ font:300 24px/40px "Readex Pro"; color:var(--tx) }
+.report b{ font-weight:600 } .report b.g{ color:var(--l600) } .report b.r{ color:var(--cr) }
+.need{ display:flex; align-items:center; gap:12px; padding:11px 16px; border-top:1px solid var(--line); font-size:14px }
+.need .cnt{ width:32px; height:32px; border-radius:10px; display:grid; place-items:center; font:600 15px/1 "Readex Pro"; flex:none }
+
+/* phone (WhatsApp side only) */
+.phone{ width:300px; height:620px; border-radius:36px; background:#111; padding:9px; position:relative }
+.phone .scr{ width:100%; height:100%; border-radius:28px; overflow:hidden; background:#EDE9E1; position:relative; display:flex; flex-direction:column }
+.phone .sb{ height:30px; display:flex; justify-content:space-between; align-items:center; padding:0 22px; font:500 12px/1 "Readex Pro"; direction:ltr; background:#F7F7F5; flex:none }
+.wah{ display:flex; align-items:center; gap:9px; padding:8px 12px 10px; background:#F7F7F5; border-bottom:1px solid #E2E2DE; flex:none }
+.wah .av{ width:34px; height:34px; background:var(--l600); color:#fff; font-size:13px }
+.wah b{ display:block; font-weight:500; font-size:14px; line-height:18px } .wah small{ display:block; font-size:11px; color:#7A7A75 }
+.wch{ flex:1; padding:12px 10px; display:flex; flex-direction:column; gap:7px; overflow:hidden }
+.wm{ max-width:80%; padding:7px 10px 5px; border-radius:10px; font-size:13px; line-height:20px; background:#fff; box-shadow:0 1px 0 rgba(0,0,0,.06) }
+.wm.in{ align-self:flex-start; border-top-right-radius:3px } .wm.out{ align-self:flex-end; background:#DCF1D9; border-top-left-radius:3px }
+.wm .tt{ font-size:10px; color:#8A8A85; text-align:left; line-height:12px; margin-top:2px }
+.wbtn{ align-self:flex-start; width:84%; display:flex; flex-direction:column; gap:3px; margin-top:-4px }
+.wbtn div{ background:#fff; border-radius:8px; height:34px; display:flex; align-items:center; justify-content:center; gap:6px; font:500 13px/1 "Readex Pro"; color:#1F7A63; box-shadow:0 1px 0 rgba(0,0,0,.06) }
+.wsys{ align-self:center; font-size:11px; background:#FFF7DA; color:#6E6646; padding:3px 9px; border-radius:7px; text-align:center }
+.wday{ align-self:center; font-size:11px; background:#fff; color:#7A7A75; padding:3px 9px; border-radius:7px }
+.win2{ display:flex; align-items:center; gap:7px; padding:8px 10px 14px; flex:none }
+.win2 div{ flex:1; height:38px; border-radius:19px; background:#fff }
+.win2 i{ width:38px; height:38px; border-radius:50%; background:#1F7A63; flex:none }

@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>CLN-UIS-001 rev A · Daftar design language</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+@page{ size:297mm 210mm; margin:0 }
+*{ box-sizing:border-box }
+html,body{ margin:0; padding:0 }
+body{ -webkit-print-color-adjust:exact; print-color-adjust:exact; font-family:"IBM Plex Sans Arabic",sans-serif; color:#1A1C1E; background:#fff }
+
+/* ================= document frame ================= */
+.page{ width:297mm; height:210mm; position:relative; overflow:hidden; break-after:page; background:#FFFFFF }
+.page:last-child{ break-after:auto }
+.hd,.ft{ position:absolute; left:14mm; right:14mm; display:flex; justify-content:space-between; align-items:baseline; font:500 7.6pt/1 "IBM Plex Sans Arabic"; color:#6E7074 }
+.hd{ top:9mm } .ft{ bottom:7.5mm; color:#8A8B8C }
+.hd b{ color:#1A1C1E; font-weight:600 }
+.mono{ font-family:"IBM Plex Mono",monospace; direction:ltr; unicode-bidi:isolate; white-space:nowrap }
+.ab{ position:absolute }
+.h1{ font:700 30pt/1.2 "Noto Naskh Arabic"; color:#1A1C1E; margin:0 }
+.h2{ font:600 12.5pt/1.35 "IBM Plex Sans Arabic"; color:#1A1C1E; margin:0 0 2.4mm }
+.h3{ font:600 9.6pt/1.4 "IBM Plex Sans Arabic"; color:#1A1C1E; margin:0 0 1.2mm }
+.ar{ direction:rtl; text-align:right; font-size:8.8pt; line-height:1.75; color:#3E4145 }
+.ar p{ margin:0 0 2.2mm }
+.ar b{ color:#1A1C1E; font-weight:600 }
+.ar ul{ margin:0 0 2mm; padding:0 4.4mm 0 0 } .ar li{ margin-bottom:.9mm }
+.muted{ color:#6E7074 }
+.kick{ font:600 7.4pt/1 "IBM Plex Mono"; letter-spacing:.12em; color:#2547B0; direction:ltr; unicode-bidi:isolate }
+.hr{ border-top:1px solid #E6E2D9 }
+.big{ font:600 21px/1 "IBM Plex Mono"; color:#2547B0; margin-bottom:2.2mm }
+
+table.t{ width:100%; border-collapse:collapse; direction:rtl; font-size:8.1pt; line-height:1.4 }
+table.t th{ font:600 7.3pt/1.2 "IBM Plex Sans Arabic"; color:#6E7074; text-align:right; padding:0 0 2mm 2mm; border-bottom:1px solid #CAC5B9; white-space:nowrap }
+table.t td{ padding:1.75mm 0 1.75mm 2mm; border-bottom:1px solid #ECE9E2; vertical-align:middle; color:#3E4145 }
+table.t td b{ color:#1A1C1E; font-weight:600 }
+.sw{ display:inline-flex; align-items:center; gap:2mm; direction:ltr }
+.sw i{ display:block; width:9mm; height:6mm; border-radius:1.2mm; box-shadow:inset 0 0 0 .7px rgba(0,0,0,.18) }
+.sw span{ font:500 7.1pt/1.25 "IBM Plex Mono"; color:#3E4145 }
+.cr{ font:600 7.2pt/1 "IBM Plex Mono"; color:#256E45; direction:ltr; unicode-bidi:isolate }
+.cr.no{ color:#B8342A }
+
+.cap{ font:600 7.2pt/1.3 "IBM Plex Sans Arabic"; color:#1A1C1E; margin:0 0 2mm }
+.cap span{ font-weight:500; color:#8A8B8C }
+.note{ font:400 7.4pt/1.6 "IBM Plex Sans Arabic"; color:#6E7074; margin-top:2mm }
+.frame{ border-radius:10px; overflow:hidden; position:relative }
+.frame.lt{ box-shadow:inset 0 0 0 1px #E6E2D9 }
+
+/* ================= Daftar UI: the design language itself ================= */
+.lt{ --bg:#F6F4EF; --paper:#FFFFFF; --sunk:#EFECE5; --rule:#E6E2D9; --edge:#CAC5B9; --ink:#1A1C1E; --ink2:#55585C; --ink3:#8A8B8C;
+     --blue:#2547B0; --blue-line:#3A5BD0; --blue-tint:#ECEFFB; --red:#B8342A; --red-fill:#C8392E; --red-tint:#FBEAE7;
+     --amber:#8F5400; --amber-dot:#B87410; --amber-tint:#FCF0DA; --green:#256E45; --green-dot:#2F8A56; --green-tint:#E4F1E9;
+     --btn:#1A1C1E; --on-btn:#FFFFFF; --toast:#1A1C1E; --toast-ink:#ECEAE4; --on-red:#FFFFFF }
+.dk{ --bg:#131416; --paper:#1B1C1F; --sunk:#232428; --rule:#2C2E32; --edge:#3C3E43; --ink:#ECEAE4; --ink2:#A9A79F; --ink3:#74736E;
+     --blue:#93A9F2; --blue-line:#7E97EE; --blue-tint:#1F2640; --red:#F2816F; --red-fill:#E8604F; --red-tint:#3A1F1C;
+     --amber:#F0B455; --amber-dot:#E8A53A; --amber-tint:#352915; --green:#76C99A; --green-dot:#5DB985; --green-tint:#1A2E23;
+     --btn:#ECEAE4; --on-btn:#131416; --toast:#ECEAE4; --toast-ink:#1A1C1E; --on-red:#131416 }
+.u{ font-family:"IBM Plex Sans Arabic",sans-serif; color:var(--ink); background:var(--bg); direction:rtl; text-align:right; font-size:14px; line-height:22px }
+.u .m{ font-family:"IBM Plex Mono",monospace; direction:ltr; unicode-bidi:isolate; white-space:nowrap; font-variant-numeric:tabular-nums }
+.u .s2{ color:var(--ink2) } .u .s3{ color:var(--ink3) }
+.i{ width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; display:block }
+.i.sm{ width:16px; height:16px } .i.lg{ width:24px; height:24px }
+
+/* section label */
+.u .lb{ font:600 12px/16px "IBM Plex Sans Arabic"; color:var(--ink2) }
+.u .sec{ display:flex; justify-content:space-between; align-items:baseline; margin:0 0 6px }
+.u .sec .acc{ font:500 12.5px/16px "IBM Plex Sans Arabic"; color:var(--ink); text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--edge) }
+
+/* stamps (the status mark) */
+.st{ display:inline-flex; align-items:center; gap:4px; height:22px; padding:0 7px; border:1.5px solid currentColor; border-radius:3px; font:600 11.5px/1 "IBM Plex Sans Arabic"; white-space:nowrap; flex:none }
+.st .i{ width:13px; height:13px; stroke-width:2 }
+.st.r{ color:var(--red) } .st.w{ color:var(--amber) } .st.a{ color:var(--blue) } .st.ok{ color:var(--green) } .st.n{ color:var(--ink2) }
+.st.rs{ background:var(--red-fill); border-color:var(--red-fill); color:var(--on-red) }
+.st.q{ border-style:dashed }
+
+/* buttons */
+.b{ display:inline-flex; align-items:center; justify-content:center; gap:6px; height:36px; padding:0 14px; border-radius:6px; font:600 13.5px/1 "IBM Plex Sans Arabic"; white-space:nowrap }
+.b.p{ background:var(--btn); color:var(--on-btn) }
+.b.o{ box-shadow:inset 0 0 0 1.5px var(--edge); color:var(--ink) }
+.b.t{ color:var(--ink); padding:0 6px; text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--edge) }
+.b.d{ box-shadow:inset 0 0 0 1.5px var(--red); color:var(--red) }
+.b.dz{ background:var(--red-fill); color:var(--on-red) }
+.b.x{ background:var(--sunk); color:var(--ink3) }
+.b.sm{ height:30px; padding:0 10px; font-size:12.5px; border-radius:5px }
+.b.lg{ height:48px; font-size:15px; border-radius:8px; width:100% }
+
+/* fields */
+.f .fl{ font:600 12px/16px "IBM Plex Sans Arabic"; color:var(--ink2); margin-bottom:5px; display:block }
+.f .fv{ display:flex; align-items:center; justify-content:space-between; gap:8px; height:38px; padding:0 11px; border-radius:6px; background:var(--paper); box-shadow:inset 0 0 0 1px var(--edge); font-size:14px; color:var(--ink) }
+.f.on .fv{ box-shadow:inset 0 0 0 2px var(--ink) }
+.f.bad .fv{ box-shadow:inset 0 0 0 2px var(--red) }
+.f .fv.ph{ color:var(--ink3) }
+.f .fh{ font-size:12px; line-height:17px; color:var(--ink2); margin-top:5px }
+.f.bad .fh{ color:var(--red) }
+.f .fv.area{ height:auto; min-height:64px; align-items:flex-start; padding:9px 11px; line-height:21px }
+
+/* switch, checkbox, underline tabs */
+.sx{ position:relative; display:block; width:38px; height:22px; border-radius:5px; box-shadow:inset 0 0 0 1.5px var(--ink3); flex:none }
+.sx::after{ content:""; position:absolute; right:4px; top:4px; width:14px; height:14px; border-radius:3px; background:var(--ink3) }
+.sx.on{ background:var(--btn); box-shadow:none } .sx.on::after{ right:20px; background:var(--on-btn) }
+.sx.bl.on{ background:var(--blue-line) } .sx.bl.on::after{ background:#fff }
+.cb{ width:18px; height:18px; border-radius:3px; box-shadow:inset 0 0 0 1.5px var(--ink2); display:grid; place-items:center; flex:none }
+.cb.on{ background:var(--btn); box-shadow:none; color:var(--on-btn) }
+.cb .i{ width:13px; height:13px; stroke-width:2.4 }
+.ut{ display:flex; gap:22px; border-bottom:1px solid var(--rule) }
+.ut div{ position:relative; padding:7px 0 10px; font:500 13.5px/18px "IBM Plex Sans Arabic"; color:var(--ink2); white-space:nowrap }
+.ut div .m{ font-size:11.5px; color:var(--ink3); margin-inline-start:4px }
+.ut div.on{ color:var(--ink); font-weight:600 }
+.ut div.on::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--ink) }
+.ut div.on .m{ color:var(--ink2) }
+
+/* ledger (signature 1) */
+.lg-row{ display:flex; align-items:stretch; min-height:50px; border-bottom:1px solid var(--rule) }
+.lg-row .tm{ width:62px; flex:none; padding:7px 0 0 10px; border-left:3px double var(--edge); font:500 13px/17px "IBM Plex Mono"; direction:ltr; text-align:right; font-variant-numeric:tabular-nums }
+.lg-row .tm span{ display:block; font-size:11.5px; color:var(--ink3) }
+.lg-row .bd{ flex:1; min-width:0; display:flex; align-items:center; gap:10px; padding:6px 12px 6px 0 }
+.lg-row .bd .tt{ flex:1; min-width:0 }
+.lg-row .bd .tt b{ display:block; font-weight:600; font-size:14px; line-height:19px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.lg-row .bd .tt small{ display:block; font-size:12.5px; line-height:17px; color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.nib{ color:var(--blue); display:inline-flex; align-items:center; gap:3px; font:600 11.5px/1 "IBM Plex Sans Arabic"; white-space:nowrap }
+.nib .i{ width:14px; height:14px; stroke-width:1.9 }
+.nowl{ position:relative; height:18px; display:flex; align-items:center; gap:0 }
+.nowl .t{ width:62px; flex:none; font:600 11.5px/1 "IBM Plex Mono"; direction:ltr; text-align:right; padding-left:10px; color:var(--ink) }
+.nowl .ln{ flex:1; border-top:1.5px solid var(--ink) }
+.nowl .d{ width:7px; height:7px; background:var(--ink); border-radius:50%; margin-left:-1px }
+
+/* messages */
+.msgs{ display:flex; flex-direction:column; gap:10px }
+.mg{ max-width:78%; font-size:14px; line-height:22px; position:relative }
+.mg .bx{ padding:8px 12px 7px; border-radius:10px }
+.mg .who{ display:flex; align-items:center; gap:5px; font:600 12px/16px "IBM Plex Sans Arabic"; margin-bottom:3px }
+.mg .tm2{ font:400 11px/14px "IBM Plex Mono"; color:var(--ink3); margin-top:3px; direction:ltr; text-align:left }
+.mg.pt{ align-self:flex-start } .mg.pt .bx{ background:var(--sunk); border-top-right-radius:3px }
+.mg.as{ align-self:flex-end } .mg.as .bx{ background:var(--paper); box-shadow:inset 0 0 0 1px var(--rule), inset 3px 0 0 0 var(--blue-line); border-top-left-radius:3px; padding-left:14px } .mg.as .who{ color:var(--blue) }
+.mg.sf{ align-self:flex-end } .mg.sf .bx{ background:var(--paper); box-shadow:inset 0 0 0 1.5px var(--ink); border-top-left-radius:3px } .mg.sf .who{ color:var(--ink) }
+.sysl{ align-self:center; display:flex; align-items:center; gap:6px; font:500 12px/16px "IBM Plex Sans Arabic"; color:var(--ink2) }
+.sysl .i{ width:14px; height:14px }
+.dayd{ align-self:center; font:600 11.5px/16px "IBM Plex Sans Arabic"; color:var(--ink2); padding:2px 10px; border:1px solid var(--rule); border-radius:3px; background:var(--paper) }
+.sum{ border-radius:8px; background:var(--blue-tint); padding:10px 12px; font-size:13px; line-height:21px }
+.sum .h{ display:flex; align-items:center; gap:5px; font:600 12px/16px "IBM Plex Sans Arabic"; color:var(--blue); margin-bottom:4px }
+
+/* conversation list rows */
+.cv{ position:relative; display:flex; flex-direction:column; gap:2px; padding:10px 16px 10px 14px; border-bottom:1px solid var(--rule) }
+.cv .l1{ display:flex; align-items:center; gap:8px }
+.cv .l1 b{ font-weight:600; font-size:14px; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.cv .l1 .m{ font-size:11.5px; color:var(--ink3) }
+.cv .l2{ display:flex; align-items:center; gap:8px; font-size:12.5px; line-height:18px; color:var(--ink2) }
+.cv .l2 span{ flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.cv.sel{ background:var(--sunk) }
+.cv.urg::before{ content:""; position:absolute; right:0; top:0; bottom:0; width:3px; background:var(--red-fill) }
+.cv.cl b, .cv.cl .l2{ color:var(--ink3) }
+
+/* app chrome */
+.app{ display:flex; overflow:hidden; position:relative }
+.app .redrule{ position:absolute; top:0; left:0; right:0; height:3px; background:var(--red-fill); z-index:5 }
+.nav{ width:208px; flex:none; background:var(--bg); border-left:1px solid var(--rule); display:flex; flex-direction:column; padding:18px 12px 14px }
+.brand{ display:flex; align-items:center; gap:9px; padding:0 6px 18px }
+.brand .mk{ width:30px; height:30px; border-radius:6px; background:var(--btn); color:var(--on-btn); display:grid; place-items:center; font:700 17px/1 "Noto Naskh Arabic"; flex:none }
+.brand b{ display:block; font-size:14px; line-height:18px } .brand small{ display:block; font-size:11.5px; line-height:15px; color:var(--ink2) }
+.nv{ position:relative; display:flex; align-items:center; gap:10px; height:38px; padding:0 10px; border-radius:6px; font:500 14px/1 "IBM Plex Sans Arabic"; color:var(--ink2) }
+.nv .ct{ margin-inline-start:auto; font:500 11.5px/1 "IBM Plex Mono"; color:var(--ink3) }
+.nv.on{ color:var(--ink); font-weight:600; background:var(--paper); box-shadow:inset 0 0 0 1px var(--rule) }
+.nv.on::before{ content:""; position:absolute; right:-12px; top:9px; bottom:9px; width:3px; background:var(--ink); border-radius:0 2px 2px 0; transform:scaleX(-1) }
+.nv .ct.r{ color:var(--on-red); background:var(--red-fill); border-radius:3px; padding:3px 5px }
+.navfoot{ margin-top:auto; border-top:1px solid var(--rule); padding:12px 6px 0; display:flex; flex-direction:column; gap:12px }
+.navfoot .ag{ display:flex; align-items:center; gap:8px; font-size:13px; line-height:18px }
+.navfoot .ag b{ font-weight:600; display:block } .navfoot .ag small{ color:var(--ink2); font-size:11.5px; display:block }
+.navfoot .me{ display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--ink2) }
+.av{ width:26px; height:26px; border-radius:50%; background:var(--sunk); color:var(--ink2); display:grid; place-items:center; font:600 11.5px/1 "IBM Plex Sans Arabic"; flex:none }
+.col{ display:flex; flex-direction:column; min-width:0 }
+.topb{ display:flex; align-items:center; gap:10px; height:60px; padding:0 18px; border-bottom:1px solid var(--rule); background:var(--paper); flex:none }
+.topb h3{ margin:0; font:600 17px/24px "IBM Plex Sans Arabic" }
+.search{ display:flex; align-items:center; gap:8px; height:34px; padding:0 10px; border-radius:6px; background:var(--sunk); color:var(--ink3); font-size:13px }
+.composer{ border-top:1px solid var(--rule); background:var(--paper); padding:12px 16px 14px; display:flex; flex-direction:column; gap:10px }
+.wbar{ display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--ink2) }
+.wbar .bar{ flex:1; height:3px; background:var(--rule); border-radius:2px; overflow:hidden } .wbar .bar i{ display:block; height:100%; background:var(--ink2) }
+
+/* misc */
+.kv{ display:grid; grid-template-columns:auto 1fr; gap:6px 16px; font-size:13px; line-height:19px }
+.kv span{ color:var(--ink2) }
+.toast{ display:flex; align-items:center; gap:12px; height:46px; padding:0 16px 0 6px; border-radius:8px; background:var(--toast); color:var(--toast-ink); font-size:13.5px }
+.toast b{ margin-inline-start:auto; font-weight:600; padding:0 10px; text-decoration:underline; text-underline-offset:4px }
+.dlg{ background:var(--paper); border-radius:12px; box-shadow:inset 0 0 0 1px var(--rule); padding:20px 20px 16px }
+.dlg .dt{ font:600 17px/24px "IBM Plex Sans Arabic" }
+.dlg p{ margin:6px 0 12px; font-size:13.5px; line-height:21px; color:var(--ink2) }
+.dlg .acts{ display:flex; justify-content:flex-start; gap:8px; margin-top:14px }
+.banner{ display:flex; align-items:center; gap:10px; padding:9px 14px; background:var(--red-tint); color:var(--ink); font-size:13.5px; line-height:20px; border-top:3px solid var(--red-fill) }
+.banner .i{ color:var(--red) }
+.empty{ display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:18px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule) }
+.skel{ height:10px; border-radius:2px; background:var(--sunk) }
+.report{ font:700 23px/40px "Noto Naskh Arabic"; color:var(--ink) }
+.report .n{ font:600 21px/1 "IBM Plex Mono"; padding:0 2px; color:var(--ink); border-bottom:2px solid var(--edge) }
+.report .n.bl{ color:var(--blue); border-bottom-color:var(--blue-line) }
+.report .n.rd{ color:var(--red); border-bottom-color:var(--red) }
+.phone{ width:320px; height:680px; border-radius:34px; overflow:hidden; position:relative; box-shadow:0 0 0 5px #1E1F22, 0 0 0 6px #000 }
+.phone .sbar{ height:30px; display:flex; justify-content:space-between; align-items:center; padding:0 22px; font:600 12.5px/1 "IBM Plex Mono"; direction:ltr }
+.gest{ position:absolute; bottom:8px; left:106px; width:108px; height:4px; border-radius:2px; background:var(--ink); opacity:.75 }
+</style>
+</head>
+<body>
+
+<!-- icon set: one stroke 1.7 on a 24 grid, round ends -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-report" viewBox="0 0 24 24"><path d="M6.5 3.5h8l3 3v14h-11z"/><path d="M9 10h6M9 13.5h6M9 17h3.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4.5z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h5M13 7h7M4 17h9M17 17h3"/><circle cx="11" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5v6L5.2 18a1.8 1.8 0 0 0 1.6 2.6h10.4a1.8 1.8 0 0 0 1.6-2.6l-5.3-8.5v-6"/><path d="M7.6 15h8.8"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 20 20"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 4h3.2l1.6 4.2-2 1.3a10.5 10.5 0 0 0 5.7 5.7l1.3-2L20 14.8V18a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4 6.2 2 2 0 0 1 6 4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4.2M12 17v.1"/></symbol>
+  <symbol id="i-nib" viewBox="0 0 24 24"><path d="M12 2.8 18 10l-6 11.2L6 10z"/><path d="M12 21.2V12.4"/><circle cx="12" cy="10.6" r="1.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 20a6 6 0 0 1 10.5-4"/><path d="M15 17.5l2.2 2.2L21 15.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17.5l5-5 4 4 2.5-2.5 4.5 4.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chevr" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 4 3.5 11.2l6.8 2.5 2.5 6.8z"/><path d="M10.3 13.7 14 10"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M15.5 13.6a5 5 0 0 1 5 5"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5"/><path d="M19.5 4v4h-4"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><path d="M6 12h.1M12 12h.1M18 12h.1" stroke-width="2.6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+</svg>
+
+<!-- =====================================================================
+     PAGE 1 · cover
+     ===================================================================== -->
+<section class="page">
+  <div class="hd"><span><b>CLN-UIS-001</b> · لغة التصميم</span><span class="mono">REV A · DAFTAR · 06.12.2026</span></div>
+
+  <div class="ab" style="right:14mm;top:26mm;width:86mm">
+    <div class="kick">DAFTAR · DESIGN LANGUAGE · REV A</div>
+    <h1 class="h1" style="margin:4mm 0 0">دفتر</h1>
+    <div style="font:600 19pt/1.3 'IBM Plex Sans Arabic';color:#8A8B8C;margin:0 0 5mm">لغة التصميم</div>
+    <div class="ar">
+      <p>الهوية مأخوذة من <b>دفتر المواعيد الورقي</b> اللي بتلاقيه على مكتب الاستقبال بأي عيادة. ورق فاتح، وحبر أسود، وسطور مسطّرة، والوقت بالهامش.</p>
+      <p>وفي قلم تاني على المكتب هو <b>القلم الأزرق</b>. كل شي كتبه المساعد أو عمله بيظهر بالأزرق: رسائله، والحجوزات اللي حجزها، والملخص اللي كتبه لحظة التحويل. الأزرق ما إلو أي معنى تاني بالمنتج. هيك الموظف بيعرف بنظرة وحدة شو عمل المساعد وشو عمل الفريق.</p>
+      <p>الحالات <b>أختام</b> مستطيلة، مو كبسولات ملوّنة. والنظرة العامة <b>تقرير مكتوب</b> بخط النسخ، والأرقام جوّا الجملة.</p>
+    </div>
+    <div class="hr" style="margin:4mm 0 3.5mm"></div>
+    <h2 class="h2">شو في بهالملف</h2>
+    <div class="ar muted" style="font-size:8.3pt">العلامات والمبادئ · الألوان · الخط · المسافات والزوايا والأيقونات · المكوّنات بأربع صفحات (الأساسيات، المحادثة، الحجوزات، التقرير والحالات) · الموبايل · المطلوب منك. ما في تصميم شاشات هون؛ الشاشات بتبلش بعد ما توافق على اللغة.</div>
+    <div class="note" style="margin-top:3mm">بيانات العيّنة: مركز لمسة للتجميل، الأحد 6 كانون الأول 2026، الساعة 14:20. الأسماء والأرقام وهمية.</div>
+  </div>
+
+  <!-- desktop: conversations, light -->
+  <div class="ab" style="left:14mm;top:22mm">
+    <div class="cap">المحادثات · <span>سطح المكتب · فاتح (الافتراضي)</span></div>
+    <div class="frame lt" style="width:519px;height:332px">
+      <div style="transform:scale(.44);transform-origin:top left;position:absolute;top:0;left:0">
+        <div class="u lt app" style="width:1180px;height:755px">
+          <div class="redrule"></div>
+          <aside class="nav">
+            <div class="brand"><div class="mk">ل</div><div><b>مركز لمسة</b><small>للتجميل · دمشق</small></div></div>
+            <div class="nv"><svg class="i"><use href="#i-report"/></svg>نظرة عامة</div>
+            <div class="nv on"><svg class="i"><use href="#i-chat"/></svg>المحادثات<span class="ct r m">1</span></div>
+            <div class="nv"><svg class="i"><use href="#i-cal"/></svg>الحجوزات<span class="ct m">14</span></div>
+            <div class="navfoot">
+              <div class="ag"><span class="nib"><svg class="i" style="width:20px;height:20px"><use href="#i-nib"/></svg></span><div style="flex:1"><b>المساعد شغّال</b><small>رد على 33 اليوم</small></div><span class="sx bl on"></span></div>
+              <div class="me"><div class="av">س</div>سارة · موظفة</div>
+            </div>
+          </aside>
+          <section class="col" style="width:340px;background:var(--paper);border-left:1px solid var(--rule)">
+            <div style="padding:16px 16px 0">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><h3 style="margin:0;font:600 19px/26px 'IBM Plex Sans Arabic'">المحادثات</h3><span class="s2" style="font-size:12.5px">41 اليوم</span></div>
+              <div class="search"><svg class="i sm"><use href="#i-search"/></svg>ابحث بالاسم أو الرقم</div>
+              <div class="ut" style="margin-top:8px;gap:16px"><div class="on">الكل<span class="m">41</span></div><div>عاجلة<span class="m">1</span></div><div>بانتظار موظف<span class="m">2</span></div><div>مع موظف<span class="m">3</span></div><div>مغلقة</div></div>
+            </div>
+            <div class="cv urg sel"><div class="l1"><b>سما ك.</b><span class="m">14:18</span></div><div class="l2"><span>عملت تقشير مبارح عندكن، واليوم وجهي عم ينفخ…</span><span class="st rs" style="flex:none">عاجلة</span></div></div>
+            <div class="cv"><div class="l1"><b>فادي ن.</b><span class="m">14:02</span></div><div class="l2"><span>بدي احكي مع حدا من العيادة لو سمحت</span><span class="st w" style="flex:none">بانتظار موظف</span></div></div>
+            <div class="cv"><div class="l1"><b>دانة ع.</b><span class="m">13:47</span></div><div class="l2"><span class="nib" style="flex:none"><svg class="i"><use href="#i-nib"/></svg></span><span>تم الحجز · الثلاثاء 8/12 · 17:30 · ليزر إبط</span></div></div>
+            <div class="cv"><div class="l1"><b class="m" style="font-family:'IBM Plex Mono';font-weight:500">+963 933 512 443</b><span class="m">13:30</span></div><div class="l2"><span class="nib" style="flex:none"><svg class="i"><use href="#i-nib"/></svg></span><span>جلسة إزالة الشامة بتبلش من 40$ حسب الحجم…</span></div></div>
+            <div class="cv"><div class="l1"><b>أحمد ق.</b><span class="m">12:55</span></div><div class="l2"><span><svg class="i sm" style="display:inline;vertical-align:-3px"><use href="#i-mic"/></svg> رسالة صوتية · 0:14</span><span class="st n" style="flex:none">مع سارة</span></div></div>
+            <div class="cv cl"><div class="l1"><b>ليلى ر.</b><span class="m">11:20</span></div><div class="l2"><span>شكراً كتير، بشوفكن الخميس</span><span class="st n q" style="flex:none">مغلقة</span></div></div>
+          </section>
+          <section class="col" style="flex:1;background:var(--bg)">
+            <div class="topb">
+              <div style="flex:1"><div style="display:flex;align-items:center;gap:8px"><h3>سما ك.</h3><span class="st rs">عاجلة</span><span class="st w">بانتظار موظف · منذ 2 د</span></div><div class="m s2" style="font-size:12.5px;line-height:16px;text-align:right">+963 944 772 208</div></div>
+              <span class="b o sm"><svg class="i sm"><use href="#i-phone"/></svg>اتصال</span>
+              <span class="b t sm">إغلاق</span>
+            </div>
+            <div style="flex:1;padding:16px 22px;overflow:hidden" class="msgs">
+              <div class="dayd">اليوم</div>
+              <div class="mg pt"><div class="bx">عملت تقشير كيميائي مبارح عندكن، واليوم وجهي عم ينفخ كتير وصاير معي ضيق نفس<div class="tm2">14:18</div></div></div>
+              <div class="mg as"><div class="bx"><div class="who"><svg class="i sm"><use href="#i-nib"/></svg>المساعد · رسالة الطوارئ الثابتة</div>رسالتك فيها علامة ممكن تكون خطيرة. اتصل بالإسعاف فوراً على 110 أو روح لأقرب طوارئ. رقم العيادة للحالات العاجلة: <span class="m">+963 944 000 111</span>. بلّغنا فريق العيادة هلق.<div class="tm2">14:18</div></div></div>
+              <div class="sysl"><svg class="i"><use href="#i-bell"/></svg>انبعت تنبيه لهواتف المناوبة: سارة، ريم · <span class="m">14:18</span></div>
+              <div class="sum"><div class="h"><svg class="i sm"><use href="#i-nib"/></svg>ملخص لحظة التحويل · كتبه المساعد</div>المريضة عملت تقشير كيميائي أمس. بتشكي من انتفاخ بالوجه وضيق نفس. انبعتت رسالة الطوارئ، وما وعدها المساعد بأي اتصال.</div>
+            </div>
+            <div class="composer">
+              <div class="wbar"><svg class="i sm"><use href="#i-clock"/></svg>نافذة واتساب: باقي <span class="m">23:58</span><div class="bar"><i style="width:98%"></i></div><span>المساعد ساكت بهالمحادثة</span></div>
+              <div style="display:flex;gap:10px"><span class="b p" style="flex:1;height:42px"><svg class="i"><use href="#i-hand"/></svg>استلام المحادثة والرد</span></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- phone: urgent alert, dark -->
+  <div class="ab" style="left:158mm;top:22mm">
+    <div class="cap">التنبيه العاجل · <span>موبايل · داكن</span></div>
+  </div>
+  <div class="ab" style="left:158mm;top:27mm;width:140px;height:296px">
+    <div style="transform:scale(.42);transform-origin:top left;position:absolute;left:3px;top:3px">
+      <div class="u dk phone">
+        <div class="sbar"><span>14:20</span><span>● ● ●</span></div>
+        <div style="height:3px;background:var(--red-fill)"></div>
+        <div style="display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--rule)"><svg class="i"><use href="#i-chevr"/></svg><b style="font-size:16px;flex:1">سما ك.</b><span class="st rs">عاجلة</span></div>
+        <div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between"><span class="m" style="font-size:16px;font-weight:500">+963 944 772 208</span><span class="b o sm"><svg class="i sm"><use href="#i-phone"/></svg>اتصال</span></div>
+          <div class="sum"><div class="h"><svg class="i sm"><use href="#i-nib"/></svg>ملخص · كتبه المساعد</div>تقشير كيميائي أمس، انتفاخ بالوجه وضيق نفس. انبعتت رسالة الطوارئ.</div>
+          <div class="msgs"><div class="mg pt" style="max-width:90%"><div class="bx">واليوم وجهي عم ينفخ كتير وصاير معي ضيق نفس<div class="tm2">14:18</div></div></div></div>
+        </div>
+        <div style="position:absolute;left:16px;right:16px;bottom:34px"><span class="b p lg"><svg class="i"><use href="#i-hand"/></svg>استلام المحادثة</span></div>
+        <div class="gest"></div>
+      </div>
+    </div>
+  </div>
+  <div class="ab note" style="left:14mm;top:121mm;width:180mm">الخط الأحمر بأعلى الشاشة بيعني في محادثة عاجلة بانتظار موظف، وبيضل لحد ما حدا يستلمها. الأزرق بس للمساعد: رسالته، وعلامة القلم جنب الحجوزات اللي حجزها، والملخص.</div>
+
+  <div class="ft"><span>دفتر · لغة التصميم</span><span class="mono">1 / 10</span></div>
+</section>
+
+<!-- =====================================================================
+     PAGE 2 · signatures & principles
+     ===================================================================== -->
+<section class="page">
+  <div class="hd"><span><b>CLN-UIS-001</b> · العلامات والمبادئ</span><span class="mono">REV A</span></div>
+  <div class="ab" style="right:14mm;top:20mm;left:14mm">
+    <h1 class="h1" style="font-size:20pt">أربع علامات بتخلي المنتج إلنا</h1>
+  </div>
+
+  <!-- 4 signature panels -->
+  <div class="ab" style="right:14mm;top:36mm;width:63mm">
+    <div class="frame lt u lt" style="height:42mm;padding:12px 14px;background:var(--paper)">
+      <div class="lg-row"><div class="tm">16:00<span>16:45</span></div><div class="bd"><div class="tt"><b>هبة س.</b><small>تقشير · د. ريم</small></div><span class="st ok">حضرت</span></div></div>
+      <div class="lg-row"><div class="tm">17:30<span>17:45</span></div><div class="bd"><div class="tt"><b>دانة ع.</b><small>ليزر إبط · باسل</small></div><span class="nib"><svg class="i"><use href="#i-nib"/></svg></span></div></div>
+    </div>
+    <div class="big" style="margin-top:4mm">1</div>
+    <h3 class="h3">الدفتر</h3>
+    <div class="ar" style="font-size:8.2pt">كل قائمة سطور مسطّرة بلا صناديق. الوقت بهامش ثابت العرض، وبيفصله عن الاسم <b>خط مزدوج</b> متل هامش دفتر المواعيد.</div>
+  </div>
+  <div class="ab" style="right:83mm;top:36mm;width:63mm">
+    <div class="frame lt u lt" style="height:42mm;padding:14px;background:var(--bg)">
+      <div class="msgs"><div class="mg as" style="max-width:100%"><div class="bx"><div class="who"><svg class="i sm"><use href="#i-nib"/></svg>المساعد</div>عنا موعدين الخميس مع د. ريم: <span class="m">16:00</span> أو <span class="m">17:30</span>.</div></div></div>
+    </div>
+    <div class="big" style="margin-top:4mm">2</div>
+    <h3 class="h3">القلم الأزرق</h3>
+    <div class="ar" style="font-size:8.2pt">الأزرق إلو معنى واحد: <b>المساعد كتب هالشي أو عمله</b>. علامته سنّ قلم، مو روبوت ولا نجوم لامعة. الفريق بيكتب بالحبر الأسود.</div>
+  </div>
+  <div class="ab" style="right:152mm;top:36mm;width:63mm">
+    <div class="frame lt u lt" style="height:42mm;padding:16px 14px;background:var(--paper);display:flex;flex-wrap:wrap;gap:8px;align-content:center">
+      <span class="st rs">عاجلة</span><span class="st w">بانتظار موظف</span><span class="st a"><svg class="i"><use href="#i-nib"/></svg>المساعد</span><span class="st n">مع سارة</span><span class="st ok"><svg class="i"><use href="#i-check"/></svg>مؤكد</span><span class="st r">ما حضر</span><span class="st n q">مغلقة</span>
+    </div>
+    <div class="big" style="margin-top:4mm">3</div>
+    <h3 class="h3">الختم</h3>
+    <div class="ar" style="font-size:8.2pt">الحالة ختم مستطيل بحد ملوّن وزوايا <span class="mono">3</span>، متل ختم الحبر على الورقة. <b>العاجل بس</b> ختم معبّى. الحالات المنتهية حدّها منقّط.</div>
+  </div>
+  <div class="ab" style="right:221mm;top:36mm;width:62mm">
+    <div class="frame lt u lt" style="height:42mm;padding:14px;background:var(--paper)">
+      <div class="report" style="font-size:17px;line-height:31px">هالأسبوع حجز المساعد <span class="n bl" style="font-size:16px">24</span> موعد، <span class="n" style="font-size:16px">9</span> منهن برّا ساعات الدوام.</div>
+    </div>
+    <div class="big" style="margin-top:4mm">4</div>
+    <h3 class="h3">التقرير المكتوب</h3>
+    <div class="ar" style="font-size:8.2pt">النظرة العامة بتنقرا متل تقرير الطبيب: <b>جملة بخط النسخ</b> والأرقام جوّاها، بدل حيطان بطاقات أرقام.</div>
+  </div>
+
+  <div class="ab hr" style="right:14mm;left:14mm;top:118mm"></div>
+
+  <div class="ab" style="right:14mm;top:124mm;width:160mm">
+    <h2 class="h2">ست قواعد لكل شاشة</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3.2mm 9mm">
+      <div class="ar"><b>1 · مألوف أولاً.</b> قائمة جانبية، وقائمة محادثات، وجدول، ودرج تفاصيل. الموظفة ما لازم تتعلم شي جديد.</div>
+      <div class="ar"><b>2 · فاتح افتراضياً.</b> العيادة بتشتغل بالنهار وتحت ضو قوي. الداكن للموبايل بالليل، أو من الإعدادات.</div>
+      <div class="ar"><b>3 · لكل لون معنى واحد.</b> أزرق = المساعد، أحمر = عاجل، كهرماني = بانتظار موظف، أخضر = تمّ. كل شي تاني حبر ورمادي.</div>
+      <div class="ar"><b>4 · المحتوى هو الأكبر.</b> اسم المريض والوقت والرسالة أوضح شي بالشاشة. عناوين الأقسام صغيرة ورمادية.</div>
+      <div class="ar"><b>5 · سهل القراءة واللمس.</b> تباين النص <span class="mono">4.5</span> عالأقل، أهداف اللمس <span class="mono">44</span> عالموبايل، والأرقام ثابتة العرض.</div>
+      <div class="ar"><b>6 · هادئ بالمعلومات الطبية.</b> ما في نص من المريض بأي إشعار، والرقم الكامل للفريق بس (NFR-SEC-04).</div>
+    </div>
+  </div>
+  <div class="ab" style="left:14mm;top:124mm;width:92mm">
+    <h2 class="h2">شو منتجنّب</h2>
+    <div class="ar"><ul>
+      <li><b>كليشيهات الطب:</b> الأخضر المائل للأزرق (teal)، الصليب، صور الدكاترة الجاهزة، القلوب ونبض القلب.</li>
+      <li><b>علامات الذكاء الاصطناعي:</b> البنفسجي المتدرّج، النجوم اللامعة ✦، الروبوت، والكتابة «AI-powered» بكل مكان.</li>
+      <li><b>علامات التصميم المولّد:</b> بطاقات بظلال، كبسولات ملوّنة لكل شي، تدرّجات، زجاج، وإيموجي بدل الأيقونات.</li>
+      <li><b>ألوان للأطباء:</b> الطبيب بيتعرف باسمه. إذا كل طبيب إلو لون، الأحمر والأزرق بيخسروا معناهن.</li>
+    </ul></div>
+  </div>
+
+  <div class="ft"><span>العلامات والمبادئ</span><span class="mono">2 / 10</span></div>
+</section>
+
+<!-- =====================================================================
+     PAGE 3 · colour
+     ===================================================================== -->
+<section class="page">
+  <div class="hd"><span><b>CLN-UIS-001</b> · الألوان</span><span class="mono">REV A</span></div>
+
+  <div class="ab" style="right:14mm;top:20mm;width:128mm">
+    <h2 class="h2">الأساس: ورق وحبر</h2>
+    <table class="t">
+      <tr><th>الدور</th><th>فاتح</th><th>داكن</th><th>الاستعمال</th><th style="text-align:left">التباين</th></tr>
+      <tr><td><b>الخلفية</b></td><td><span class="sw"><i style="background:#F6F4EF"></i><span>#F6F4EF</span></span></td><td><span class="sw"><i style="background:#131416"></i><span>#131416</span></span></td><td>خلفية التطبيق والقائمة الجانبية</td><td style="text-align:left">—</td></tr>
+      <tr><td><b>الورقة</b></td><td><span class="sw"><i style="background:#FFFFFF"></i><span>#FFFFFF</span></span></td><td><span class="sw"><i style="background:#1B1C1F"></i><span>#1B1C1F</span></span></td><td>القوائم، الحقول، الدرج، الحوار</td><td style="text-align:left">—</td></tr>
+      <tr><td><b>الغائر</b></td><td><span class="sw"><i style="background:#EFECE5"></i><span>#EFECE5</span></span></td><td><span class="sw"><i style="background:#232428"></i><span>#232428</span></span></td><td>رسالة المريض، السطر المحدد، البحث</td><td style="text-align:left">—</td></tr>
+      <tr><td><b>السطر</b></td><td><span class="sw"><i style="background:#E6E2D9"></i><span>#E6E2D9</span></span></td><td><span class="sw"><i style="background:#2C2E32"></i><span>#2C2E32</span></span></td><td>سطور الدفتر والفواصل</td><td style="text-align:left">—</td></tr>
+      <tr><td><b>الحافة</b></td><td><span class="sw"><i style="background:#CAC5B9"></i><span>#CAC5B9</span></span></td><td><span class="sw"><i style="background:#3C3E43"></i><span>#3C3E43</span></span></td><td>حد الحقل، الزر الثانوي، خط الهامش</td><td style="text-align:left">—</td></tr>
+      <tr><td><b>الحبر</b></td><td><span class="sw"><i style="background:#1A1C1E"></i><span>#1A1C1E</span></span></td><td><span class="sw"><i style="background:#ECEAE4"></i><span>#ECEAE4</span></span></td><td>النص، <b>الزر الأساسي</b>، المحدد</td><td style="text-align:left"><span class="cr">15.5 / 15.3</span></td></tr>
+      <tr><td><b>الحبر الثانوي</b></td><td><span class="sw"><i style="background:#55585C"></i><span>#55585C</span></span></td><td><span class="sw"><i style="background:#A9A79F"></i><span>#A9A79F</span></span></td><td>معاينة الرسالة، الشرح، عناوين الأقسام</td><td style="text-align:left"><span class="cr">6.5 / 7.6</span></td></tr>
+      <tr><td><b>الباهت</b></td><td><span class="sw"><i style="background:#8A8B8C"></i><span>#8A8B8C</span></span></td><td><span class="sw"><i style="background:#74736E"></i><span>#74736E</span></span></td><td>الأوقات الصغيرة، المعطّل، النص المؤقت</td><td style="text-align:left"><span class="cr">3.1 / 3.9</span></td></tr>
+    </table>
+    <div class="note">التباين محسوب على الخلفية (فاتح / داكن). النص الأساسي لازم <span class="mono">4.5</span>، والأيقونات والخطوط اللي بتحمل معنى <span class="mono">3</span>. «الباهت» بس للأشياء الثانوية اللي إلها نسخة أوضح بمكان تاني. <b style="color:#1A1C1E">الزر الأساسي حبر، مو لون:</b> الشاشة بتضل هادية، واللون بيتخصص للمعنى.</div>
+  </div>
+
+  <div class="ab" style="left:14mm;top:20mm;width:126mm">
+    <h2 class="h2">أربع ألوان، لكل لون معنى واحد</h2>
+    <table class="t">
+      <tr><th>اللون</th><th>فاتح</th><th>داكن</th><th>المعنى</th><th style="text-align:left">التباين</th></tr>
+      <tr><td><b>أزرق · نص</b></td><td><span class="sw"><i style="background:#2547B0"></i><span>#2547B0</span></span></td><td><span class="sw"><i style="background:#93A9F2"></i><span>#93A9F2</span></span></td><td>اسم «المساعد»، علامة القلم</td><td style="text-align:left"><span class="cr">7.3 / 8.1</span></td></tr>
+      <tr><td><b>أزرق · خط</b></td><td><span class="sw"><i style="background:#3A5BD0"></i><span>#3A5BD0</span></span></td><td><span class="sw"><i style="background:#7E97EE"></i><span>#7E97EE</span></span></td><td>حد رسالة المساعد، مفتاح تشغيله</td><td style="text-align:left"><span class="cr">5.3 / 6.6</span></td></tr>
+      <tr><td><b>أزرق · تعبئة</b></td><td><span class="sw"><i style="background:#ECEFFB"></i><span>#ECEFFB</span></span></td><td><span class="sw"><i style="background:#1F2640"></i><span>#1F2640</span></span></td><td>الملخص اللي كتبه المساعد</td><td style="text-align:left">—</td></tr>
+      <tr><td><b>أحمر · نص</b></td><td><span class="sw"><i style="background:#B8342A"></i><span>#B8342A</span></span></td><td><span class="sw"><i style="background:#F2816F"></i><span>#F2816F</span></span></td><td>عاجل، خطأ بحقل، «ما حضر»، الحذف</td><td style="text-align:left"><span class="cr">5.4 / 7.1</span></td></tr>
+      <tr><td><b>أحمر · تعبئة</b></td><td><span class="sw"><i style="background:#C8392E"></i><span>#C8392E</span></span></td><td><span class="sw"><i style="background:#E8604F"></i><span>#E8604F</span></span></td><td>ختم «عاجلة»، الخط الأحمر، الحذف النهائي</td><td style="text-align:left"><span class="cr">5.1</span> <span style="font-size:6.5pt" class="muted">أبيض عليه</span></td></tr>
+      <tr><td><b>كهرماني · نص</b></td><td><span class="sw"><i style="background:#8F5400"></i><span>#8F5400</span></span></td><td><span class="sw"><i style="background:#F0B455"></i><span>#F0B455</span></span></td><td>بانتظار موظف، تعارض سعر، قالب قيد المراجعة</td><td style="text-align:left"><span class="cr">5.6 / 10.0</span></td></tr>
+      <tr><td><b>كهرماني · نقطة</b></td><td><span class="sw"><i style="background:#B87410"></i><span>#B87410</span></span></td><td><span class="sw"><i style="background:#E8A53A"></i><span>#E8A53A</span></span></td><td>نقطة الانتظار، عدّاد النافذة قرب النهاية</td><td style="text-align:left"><span class="cr">3.5 / 8.7</span></td></tr>
+      <tr><td><b>أخضر · نص</b></td><td><span class="sw"><i style="background:#256E45"></i><span>#256E45</span></span></td><td><span class="sw"><i style="background:#76C99A"></i><span>#76C99A</span></span></td><td>مؤكد، حضر، متصل، معتمد</td><td style="text-align:left"><span class="cr">5.6 / 9.3</span></td></tr>
+    </table>
+    <div class="note">كل لون إلو تعبئة خفيفة (<span class="mono">tint</span>) بتنستعمل بس تحت نص بنفس اللون، متل شريط العاجل أو خلفية الملخص. الكهرماني والأحمر ما بيجوا سوا بنفس السطر: إذا المحادثة عاجلة، العاجل بيغطي على الانتظار.</div>
+  </div>
+
+  <div class="ab" style="left:14mm;top:142mm;width:126mm">
+    <h2 class="h2">ليش الأزرق للمساعد؟</h2>
+    <div class="ar">
+      <p>بدفتر المواعيد، موظف الاستقبال بيكتب بقلم أزرق والطبيب بيوقّع بالأسود. المساعد عملياً هو موظف الاستقبال، فأخد القلم الأزرق.</p>
+      <p>وهالشي بيحل مشكلة حقيقية بالمنتج: الشفافية. لازم الفريق يعرف دايماً شو كتب المساعد وشو كتب إنسان (FR-DB-02، W-05، W-06). بدل ما نكتب «AI» جنب كل شي، اللون نفسه بيحكي.</p>
+    </div>
+  </div>
+
+  <div class="ab" style="right:14mm;top:136mm;width:128mm">
+    <h2 class="h2">الألوان بالرسوم</h2>
+    <div class="u lt" style="background:#fff;display:flex;gap:18px;align-items:flex-end;height:96px;padding:6px 0 0">
+      <div style="display:flex;align-items:flex-end;gap:7px;height:80px;border-bottom:1px solid var(--edge);padding:0 4px">
+        <i style="display:block;width:16px;height:30px;background:var(--rule)"></i><i style="display:block;width:16px;height:46px;background:var(--rule)"></i><i style="display:block;width:16px;height:64px;background:var(--ink)"></i><i style="display:block;width:16px;height:40px;background:var(--rule)"></i><i style="display:block;width:16px;height:22px;background:var(--rule)"></i>
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:7px;height:80px;border-bottom:1px solid var(--edge);padding:0 4px">
+        <div style="width:16px;display:flex;flex-direction:column"><i style="height:20px;background:var(--rule)"></i><i style="height:36px;background:var(--blue-line)"></i></div>
+        <div style="width:16px;display:flex;flex-direction:column"><i style="height:14px;background:var(--rule)"></i><i style="height:50px;background:var(--blue-line)"></i></div>
+        <div style="width:16px;display:flex;flex-direction:column"><i style="height:24px;background:var(--rule)"></i><i style="height:30px;background:var(--blue-line)"></i></div>
+        <div style="width:16px;display:flex;flex-direction:column"><i style="height:10px;background:var(--rule)"></i><i style="height:44px;background:var(--blue-line)"></i></div>
+      </div>
+      <div class="ar" style="flex:1;font-size:7.8pt;line-height:1.65">الرسم حبر ورمادي. <b>عمود واحد</b> بيتلوّن بالحبر لأنو هو الموضوع (اليوم). والأزرق بالرسم بيعني نفس الشي: الحصة اللي عملها المساعد.</div>
+    </div>
+  </div>
+
+  <div class="ft"><span>الألوان</span><span class="mono">3 / 10</span></div>
+</section>
+
+<!-- =====================================================================
+     PAGE 4 · type
+     ===================================================================== -->
+<section class="page">
+  <div class="hd"><span><b>CLN-UIS-001</b> · الخط</span><span class="mono">REV A</span></div>
+
+  <div class="ab" style="right:14mm;top:20mm;width:180mm">
+    <h2 class="h2">سلّم الخط</h2>
+    <table class="t">
+      <tr><th>النمط</th><th>الخط</th><th>الحجم / السطر</th><th>الوزن</th><th style="width:72mm">مثال</th><th>الاستعمال</th></tr>
+      <tr><td><b>Report</b></td><td>Naskh</td><td class="mono">26 / 44</td><td>Bold</td><td><span style="font:700 25px/40px 'Noto Naskh Arabic'">حجز المساعد <span style="font:600 23px/1 'IBM Plex Mono'">24</span> موعد</span></td><td>جملة التقرير بالنظرة العامة بس</td></tr>
+      <tr><td><b>Title L</b></td><td>Plex Arabic</td><td class="mono">22 / 30</td><td>Semibold</td><td><span style="font:600 22px/30px 'IBM Plex Sans Arabic'">الحجوزات</span></td><td>عنوان الصفحة</td></tr>
+      <tr><td><b>Title M</b></td><td>Plex Arabic</td><td class="mono">17 / 24</td><td>Semibold</td><td><span style="font:600 17px/24px 'IBM Plex Sans Arabic'">سما ك.</span></td><td>رأس المحادثة، الدرج، الحوار</td></tr>
+      <tr><td><b>Title S</b></td><td>Plex Arabic</td><td class="mono">14 / 19</td><td>Semibold</td><td><span style="font:600 14px/19px 'IBM Plex Sans Arabic'">د. ريم حداد</span></td><td>اسم بسطر، عنوان صندوق</td></tr>
+      <tr><td><b>Body</b></td><td>Plex Arabic</td><td class="mono">14 / 22</td><td>Regular</td><td><span style="font:400 14px/22px 'IBM Plex Sans Arabic'">بدي احجز ليزر يوم الخميس</span></td><td>الرسائل، النص</td></tr>
+      <tr><td><b>Body S</b></td><td>Plex Arabic</td><td class="mono">12.5 / 18</td><td>Regular</td><td><span style="font:400 12.5px/18px 'IBM Plex Sans Arabic';color:#55585C">ليزر إبط · باسل · 15 دقيقة</span></td><td>السطر التاني، المعاينة</td></tr>
+      <tr><td><b>Label</b></td><td>Plex Arabic</td><td class="mono">12 / 16</td><td>Semibold</td><td><span style="font:600 12px/16px 'IBM Plex Sans Arabic';color:#55585C">ساعات العمل</span></td><td>عنوان قسم، اسم حقل</td></tr>
+      <tr><td><b>Button</b></td><td>Plex Arabic</td><td class="mono">13.5 / 1</td><td>Semibold</td><td><span style="font:600 13.5px/1 'IBM Plex Sans Arabic'">استلام المحادثة</span></td><td>الأزرار</td></tr>
+      <tr><td><b>Number</b></td><td>Plex Mono</td><td class="mono">13 / 17</td><td>Medium</td><td><span style="font:500 13px/17px 'IBM Plex Mono'">14:20 · +963 944 772 208 · 25$</span></td><td>أوقات، أرقام هواتف، أسعار، رموز</td></tr>
+      <tr><td><b>Figure</b></td><td>Plex Mono</td><td class="mono">28 / 32</td><td>Medium</td><td><span style="font:500 28px/32px 'IBM Plex Mono'">87%</span></td><td>رقم منفرد بالتقرير</td></tr>
+    </table>
+    <div class="note">على الموبايل: Body بيصير <span class="mono">15 / 23</span> والأزرار <span class="mono">15</span>. الأوزان: Regular 400 · Medium 500 · Semibold 600، وBold 700 للنسخ بس.</div>
+  </div>
+
+  <div class="ab" style="left:14mm;top:20mm;width:78mm">
+    <h2 class="h2">تلات خطوط، كل واحد إلو صوت</h2>
+    <div class="ar">
+      <p><b style="font-size:10.5pt">IBM Plex Sans Arabic</b> · <span class="muted">صوت الواجهة.</span> واضح بالحجوم الصغيرة، وإلو نسخة لاتينية من نفس العيلة، فالأسماء الإنكليزية بتقعد مرتاحة جنب العربي. رخصة OFL.</p>
+      <p><b style="font:700 13pt 'Noto Naskh Arabic'">Noto Naskh Arabic</b> · <span class="muted">صوت التقرير.</span> النسخ هو خط الكتب والتقارير المكتوبة. منستعمله بمكان واحد بس: جملة التقرير. إذا انتشر، بيخسر قيمته.</p>
+      <p><b style="font:600 10pt 'IBM Plex Mono'">IBM Plex Mono</b> · <span class="muted">صوت الأرقام.</span> كل الأوقات والهواتف والأسعار ورموز الحجز. عرض ثابت، فالأوقات بتصف تحت بعض بالدفتر، والرقم ما بيتلخبط مع النص العربي.</p>
+    </div>
+    <div class="hr" style="margin:3mm 0"></div>
+    <h3 class="h3">الأرقام</h3>
+    <div class="ar" style="margin-bottom:2mm">أرقام لاتينية <span class="mono">0–9</span> بكل مكان، لأنها اللي بيستعملها المرضى بواتساب والعيادات بالفواتير. الرقم بيندار دايماً من اليسار لليمين حتى جوّا جملة عربية.</div>
+    <div style="font:500 15px/24px 'IBM Plex Mono';direction:ltr;text-align:right;color:#1A1C1E">09:00<br>12:30<br>17:45<br>LM-0218</div>
+    <div class="hr" style="margin:3mm 0"></div>
+    <h3 class="h3">عناوين الأقسام</h3>
+    <div class="ar">بالعربي <b>بلا تباعد بين الحروف</b> وبلا أحرف كبيرة: الوزن واللون الرمادي بيكفّوا. اللاتيني (رموز الشاشات بالوثائق) بس بيتباعد.</div>
+  </div>
+
+  <div class="ft"><span>الخط</span><span class="mono">4 / 10</span></div>
+</section>
+
+<!-- =====================================================================
+     PAGE 5 · spacing, layout, radii, icons
+     ===================================================================== -->
+<section class="page">
+  <div class="hd"><span><b>CLN-UIS-001</b> · المسافات والتخطيط والزوايا والأيقونات</span><span class="mono">REV A</span></div>
+
+  <div class="ab" style="right:14mm;top:20mm;width:80mm">
+    <h2 class="h2">المسافات</h2>
+    <div class="ar" style="margin-bottom:2mm">كل المسافات من مضاعفات <span class="mono">4</span>، وهدول القيم بس:</div>
+    <div style="display:flex;flex-direction:column;gap:5px;direction:rtl">
+      <div style="display:flex;align-items:center;gap:8px"><span class="mono" style="width:18px;font-size:7.5pt;text-align:left">4</span><i style="display:block;width:4mm;height:8px;background:#1A1C1E"></i></div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="mono" style="width:18px;font-size:7.5pt;text-align:left">8</span><i style="display:block;width:8mm;height:8px;background:#1A1C1E"></i></div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="mono" style="width:18px;font-size:7.5pt;text-align:left">12</span><i style="display:block;width:12mm;height:8px;background:#1A1C1E"></i></div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="mono" style="width:18px;font-size:7.5pt;text-align:left">16</span><i style="display:block;width:16mm;height:8px;background:#1A1C1E"></i></div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="mono" style="width:18px;font-size:7.5pt;text-align:left">24</span><i style="display:block;width:24mm;height:8px;background:#1A1C1E"></i></div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="mono" style="width:18px;font-size:7.5pt;text-align:left">32</span><i style="display:block;width:32mm;height:8px;background:#1A1C1E"></i></div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="mono" style="width:18px;font-size:7.5pt;text-align:left">48</span><i style="display:block;width:48mm;height:8px;background:#1A1C1E"></i></div>
+    </div>
+    <h2 class="h2" style="margin-top:6mm">قواعد التخطيط</h2>
+    <table class="t">
+      <tr><td><b>القائمة الجانبية</b></td><td>عرض <span class="mono">208</span>، على اليمين</td></tr>
+      <tr><td><b>قائمة المحادثات</b></td><td>عرض <span class="mono">340</span></td></tr>
+      <tr><td><b>الدرج</b></td><td>عرض <span class="mono">400</span>، من اليسار، بلا تعتيم كامل</td></tr>
+      <tr><td><b>هامش المحتوى</b></td><td><span class="mono">24</span> سطح مكتب · <span class="mono">16</span> موبايل</td></tr>
+      <tr><td><b>ارتفاع السطر</b></td><td><span class="mono">50</span> بالدفتر، <span class="mono">40</span> بالجداول الكثيفة</td></tr>
+      <tr><td><b>عرض النص</b></td><td>أقصى <span class="mono">680</span> بالإعدادات والتقرير</td></tr>
+      <tr><td><b>نقطة الكسر</b></td><td>تحت <span class="mono">900</span>: شاشة وحدة بكل مرة</td></tr>
+    </table>
+  </div>
+
+  <div class="ab" style="right:104mm;top:20mm;width:179mm">
+    <h2 class="h2">الزوايا</h2>
+    <div class="ar" style="margin-bottom:3mm">زوايا صغيرة، أقرب للورق المقصوص منها للكبسولات. الدائرة بس للصورة الشخصية ونقطة الحالة.</div>
+    <div style="display:flex;gap:7mm;align-items:flex-end;direction:rtl">
+      <div style="text-align:center"><div style="width:17mm;height:12mm;border:1.6px solid #1A1C1E;border-radius:3px"></div><div class="mono" style="font-size:8pt;margin-top:2mm;font-weight:600">3</div><div style="font-size:7pt;color:#6E7074">الختم، الصندوق الصغير</div></div>
+      <div style="text-align:center"><div style="width:17mm;height:12mm;background:#1A1C1E;border-radius:6px"></div><div class="mono" style="font-size:8pt;margin-top:2mm;font-weight:600">6</div><div style="font-size:7pt;color:#6E7074">زر، حقل، قائمة</div></div>
+      <div style="text-align:center"><div style="width:17mm;height:12mm;background:#EFECE5;border-radius:10px 3px 10px 10px"></div><div class="mono" style="font-size:8pt;margin-top:2mm;font-weight:600">10 · 3</div><div style="font-size:7pt;color:#6E7074">رسالة، الزاوية <span class="mono">3</span> صوب الكاتب</div></div>
+      <div style="text-align:center"><div style="width:17mm;height:12mm;box-shadow:inset 0 0 0 1px #E6E2D9;border-radius:12px"></div><div class="mono" style="font-size:8pt;margin-top:2mm;font-weight:600">12</div><div style="font-size:7pt;color:#6E7074">حوار، إطار</div></div>
+      <div style="text-align:center"><div style="width:12mm;height:12mm;background:#EFECE5;border-radius:50%;margin:0 auto"></div><div class="mono" style="font-size:8pt;margin-top:2mm;font-weight:600">50%</div><div style="font-size:7pt;color:#6E7074">صورة، نقطة</div></div>
+    </div>
+    <div class="note" style="margin-top:3mm">ما في ظلال. الطبقات بتنفصل بخط <span class="mono">1</span> بلون السطر، والدرج والحوار بحد خفيف.</div>
+
+    <h2 class="h2" style="margin-top:7mm">الأيقونات</h2>
+    <div class="ar" style="margin-bottom:3mm">خط واحد بسماكة <span class="mono">1.7</span> وأطراف مدوّرة على شبكة <span class="mono">24</span>، بحجم <span class="mono">20</span> بالواجهة. الأيقونات اللي إلها اتجاه بتنعكس بالعربي (الرجوع لليمين).</div>
+    <div class="u lt" style="background:var(--paper);border-radius:10px;box-shadow:inset 0 0 0 1px var(--rule);padding:14px 16px;display:grid;grid-template-columns:repeat(10,1fr);gap:14px 6px;text-align:center;font:400 10.5px/14px 'IBM Plex Mono';color:var(--ink2);direction:ltr">
+      <div><svg class="i lg" style="margin:0 auto 5px;color:var(--ink)"><use href="#i-report"/></svg>report</div>
+      <div><svg class="i lg" style="margin:0 auto 5px;color:var(--ink)"><use href="#i-chat"/></svg>chat</div>
+      <div><svg class="i lg" style="margin:0 auto 5px;color:var(--ink)"><use href="#i-cal"/></svg>calendar</div>
+      <div><svg class="i lg" style="margin:0 auto 5px;color:var(--ink)"><use href="#i-sliders"/></svg>settings</div>
+      <div><svg class="i lg" style="margin:0 auto 5px;color:var(--ink)"><use href="#i-flask"/></svg>playground</div>
+      <div><svg class="i lg" style="margin:0 auto 5px;color:var(--ink)"><use href="#i-search"/></svg>search</div>
+      <div><svg class="i lg" style="margin:0 auto 5px;color:var(--ink)"><use href="#i-phone"/></svg>call</div>
+      <div><svg class="i lg" style="margin:0 auto 5px;color:var(--ink)"><use href="#i-hand"/></svg>take over</div>
+      <div><svg class="i lg" style="margin:0 auto 5px;color:var(--ink)"><use href="#i-bell"/></svg>alert</div>
+      <div><svg class="i lg" style="margin:0 auto 5px;color:var(--ink)"><use href="#i-alert"/></svg>urgent</div>
+      <div><svg class="i lg" style="margin:0 auto 5px;color:var(--ink)"><use href="#i-check"/></svg>check</div>
+      <div><svg class="i lg" style="margin:0 auto 5px;color:var(--ink)"><use href="#i-x"/></svg>close</div>
+      <div><svg class="i lg" style="margin:0 auto 5px;color:var(--ink)"><use href="#i-clock"/></svg>window</div>
+      <div><svg class="i lg" style="margin:0 auto 5px;color:var(--ink)"><use href="#i-mic"/></svg>voice</div>
+      <div><svg class="i lg" style="margin:0 auto 5px;color:var(--ink)"><use href="#i-image"/></svg>image</div>
+      <div><svg class="i lg" style="margin:0 auto 5px;color:var(--ink)"><use href="#i-file"/></svg>file</div>
+      <div><svg class="i lg" style="margin:0 auto 5px;color:var(--ink)"><use href="#i-team"/></svg>team</div>
+      <div><svg class="i lg" style="margin:0 auto 5px;color:var(--ink)"><use href="#i-lock"/></svg>locked</div>
+      <div><svg class="i lg" style="margin:0 auto 5px;color:var(--ink)"><use href="#i-send"/></svg>send</div>
+      <div><svg class="i lg" style="margin:0 auto 5px;color:var(--ink)"><use href="#i-retry"/></svg>retry</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:5mm;margin-top:4mm;direction:rtl">
+      <div class="u lt" style="width:54px;height:54px;border-radius:10px;background:var(--blue-tint);display:grid;place-items:center;flex:none"><svg class="i" style="width:34px;height:34px;color:var(--blue);stroke-width:1.5"><use href="#i-nib"/></svg></div>
+      <div class="ar" style="font-size:8.2pt"><b>علامة المساعد: سنّ القلم.</b> هي الأيقونة الوحيدة اللي إلها لون ثابت، دايماً أزرق. بتطلع جنب اسم المساعد، وجنب أي حجز أو رد عمله، وما بتنستعمل كزينة.</div>
+    </div>
+  </div>
+
+  <div class="ft"><span>المسافات والتخطيط والزوايا والأيقونات</span><span class="mono">5 / 10</span></div>
+</section>
+
+<!-- =====================================================================
+     PAGE 6 · components 1: buttons, fields, stamps, controls
+     ===================================================================== -->
+<section class="page">
+  <div class="hd"><span><b>CLN-UIS-001</b> · المكوّنات ١: الأزرار والحقول والأختام</span><span class="mono">REV A</span></div>
+
+  <div class="ab" style="right:14mm;top:20mm;width:140mm">
+    <div class="cap">الأزرار · <span>فاتح</span></div>
+    <div class="frame lt u lt" style="padding:16px 18px;background:var(--paper)">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px">
+        <div><span class="b p"><svg class="i sm"><use href="#i-hand"/></svg>استلام المحادثة</span><div class="s2" style="font-size:11.5px;margin-top:6px">أساسي · واحد بالشاشة</div></div>
+        <div><span class="b o"><svg class="i sm"><use href="#i-plus"/></svg>حجز جديد</span><div class="s2" style="font-size:11.5px;margin-top:6px">ثانوي</div></div>
+        <div><span class="b t">رجّعها للمساعد</span><div class="s2" style="font-size:11.5px;margin-top:6px">نصّي · روابط وأفعال صغيرة</div></div>
+        <div><span class="b d">حذف بيانات المريض</span><div class="s2" style="font-size:11.5px;margin-top:6px">خطر · بيفتح حوار تأكيد</div></div>
+        <div><span class="b dz">حذف نهائي</span><div class="s2" style="font-size:11.5px;margin-top:6px">خطر نهائي · جوّا الحوار بس</div></div>
+        <div><span class="b x">تفعيل المساعد</span><div class="s2" style="font-size:11.5px;margin-top:6px">معطّل · لحد ما تكمل الجاهزية</div></div>
+      </div>
+    </div>
+    <div class="cap" style="margin-top:4mm">الأزرار · <span>داكن</span></div>
+    <div class="frame u dk" style="padding:14px 18px;display:flex;gap:12px;flex-wrap:wrap">
+      <span class="b p"><svg class="i sm"><use href="#i-hand"/></svg>استلام المحادثة</span><span class="b o"><svg class="i sm"><use href="#i-plus"/></svg>حجز جديد</span><span class="b t">رجّعها للمساعد</span><span class="b d">حذف</span><span class="b x">تفعيل</span>
+    </div>
+    <div class="note">زوايا <span class="mono">6</span>، ارتفاع <span class="mono">36</span> (صغير <span class="mono">30</span>، موبايل <span class="mono">48</span>). الأساسي حبر بالفاتح وورق بالداكن. ما في زر ملوّن غير الحذف النهائي.</div>
+
+    <div class="cap" style="margin-top:5mm">الأختام · <span>كل الحالات، فاتح وداكن</span></div>
+    <div class="frame lt u lt" style="padding:14px 18px;background:var(--paper)">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <span class="lb" style="width:74px">المحادثة</span><span class="st rs">عاجلة</span><span class="st w">بانتظار موظف</span><span class="st n">مع سارة</span><span class="st a"><svg class="i"><use href="#i-nib"/></svg>المساعد</span><span class="st n q">مغلقة</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px">
+        <span class="lb" style="width:74px">الحجز</span><span class="st ok"><svg class="i"><use href="#i-check"/></svg>مؤكد</span><span class="st ok">حضر</span><span class="st r">ما حضر</span><span class="st n q">ملغى</span><span class="st w">بدون نتيجة</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px">
+        <span class="lb" style="width:74px">واتساب</span><span class="st ok">متصل</span><span class="st ok">معتمد</span><span class="st w">قيد المراجعة</span><span class="st r">مرفوض</span>
+      </div>
+    </div>
+    <div class="frame u dk" style="padding:12px 18px;display:flex;flex-wrap:wrap;gap:8px;margin-top:2mm">
+      <span class="st rs">عاجلة</span><span class="st w">بانتظار موظف</span><span class="st n">مع سارة</span><span class="st a"><svg class="i"><use href="#i-nib"/></svg>المساعد</span><span class="st ok">حضر</span><span class="st r">ما حضر</span><span class="st n q">مغلقة</span>
+    </div>
+  </div>
+
+  <div class="ab" style="left:14mm;top:20mm;width:122mm">
+    <div class="cap">الحقول · <span>فاتح</span></div>
+    <div class="frame lt u lt" style="padding:16px 18px;background:var(--paper);display:grid;grid-template-columns:1fr 1fr;gap:14px 14px">
+      <div class="f"><span class="fl">اسم الخدمة</span><div class="fv">ليزر إبط</div></div>
+      <div class="f on"><span class="fl">السعر</span><div class="fv"><span class="m">25</span><span class="s2">USD</span></div><div class="fh">هاد السعر الوحيد اللي بيقوله المساعد.</div></div>
+      <div class="f"><span class="fl">الطبيب</span><div class="fv">د. ريم حداد<svg class="i sm s2"><use href="#i-chev" transform="rotate(-90 12 12)"/></svg></div></div>
+      <div class="f bad"><span class="fl">التذكير قبل الموعد</span><div class="fv"><span class="m">12</span><span class="s2">ساعة</span></div><div class="fh">لازم يكون أطول من مهلة الإلغاء (12 ساعة).</div></div>
+      <div class="f" style="grid-column:1/-1"><span class="fl">تعليمات خاصة للمساعد</span><div class="fv area ph">مثلاً: إذا المريضة طلبت دكتورة، اعرض مواعيد د. ريم أول شي.</div></div>
+    </div>
+    <div class="note">حقل بصندوق لأنو الإعدادات فيها حقول كتير ورا بعض. الاسم فوق الحقل دايماً، مو جوّاه. الحقل النشط حدّه حبر <span class="mono">2</span>، والخطأ أحمر مع جملة بتقول شو الصح.</div>
+
+    <div class="cap" style="margin-top:5mm">المفتاح والاختيار والتبويب · <span>فاتح</span></div>
+    <div class="frame lt u lt" style="padding:14px 18px;background:var(--paper)">
+      <div class="ut"><div class="on">اليوم</div><div>الأسبوع</div><div>الشهر</div></div>
+      <div style="display:flex;align-items:center;gap:10px;min-height:46px;border-bottom:1px solid var(--rule)"><svg class="i"><use href="#i-nib"/></svg><div style="flex:1"><b style="font-weight:600">المساعد شغّال</b><div class="s2" style="font-size:12.5px;line-height:16px">بيرد على المرضى ويحجز</div></div><span class="sx bl on"></span></div>
+      <div style="display:flex;align-items:center;gap:10px;min-height:46px;border-bottom:1px solid var(--rule)"><svg class="i"><use href="#i-bell"/></svg><div style="flex:1"><b style="font-weight:600">صوت التنبيه العاجل</b></div><span class="sx on"></span></div>
+      <div style="display:flex;align-items:center;gap:10px;min-height:46px"><span class="cb on"><svg class="i"><use href="#i-check"/></svg></span><span style="flex:1">الشامية</span><span class="cb"></span><span style="flex:1">الخليجية</span></div>
+    </div>
+    <div class="note">المفتاح مربّع بزوايا <span class="mono">5</span>. مفتاح المساعد وحده أزرق لأنو بيشغّل المساعد؛ باقي المفاتيح حبر. السطر كله بينكبس، مو المفتاح بس.</div>
+  </div>
+
+  <div class="ft"><span>المكوّنات</span><span class="mono">6 / 10</span></div>
+</section>
+
+<!-- =====================================================================
+     PAGE 7 · components 2: conversation
+     ===================================================================== -->
+<section class="page">
+  <div class="hd"><span><b>CLN-UIS-001</b> · المكوّنات ٢: المحادثة</span><span class="mono">REV A</span></div>
+
+  <div class="ab" style="right:14mm;top:20mm;width:88mm">
+    <div class="cap">سطور قائمة المحادثات · <span>فاتح</span></div>
+    <div class="frame lt u lt" style="background:var(--paper)">
+      <div class="cv urg"><div class="l1"><b>سما ك.</b><span class="m">14:18</span></div><div class="l2"><span>واليوم وجهي عم ينفخ كتير…</span><span class="st rs" style="flex:none">عاجلة</span></div></div>
+      <div class="cv"><div class="l1"><b>فادي ن.</b><span class="m">14:02</span></div><div class="l2"><span>بدي احكي مع حدا لو سمحت</span><span class="st w" style="flex:none">بانتظار موظف</span></div></div>
+      <div class="cv sel"><div class="l1"><b>دانة ع.</b><span class="m">13:47</span></div><div class="l2"><span class="nib" style="flex:none"><svg class="i"><use href="#i-nib"/></svg></span><span>تم الحجز · الثلاثاء 17:30</span></div></div>
+      <div class="cv"><div class="l1"><b>أحمد ق.</b><span class="m">12:55</span></div><div class="l2"><span>رسالة صوتية · 0:14</span><span class="st n" style="flex:none">مع سارة</span></div></div>
+      <div class="cv cl" style="border:0"><div class="l1"><b>ليلى ر.</b><span class="m">11:20</span></div><div class="l2"><span>شكراً كتير</span><span class="st n q" style="flex:none">مغلقة</span></div></div>
+    </div>
+    <div class="note">العاجل: خط أحمر <span class="mono">3</span> على طرف السطر وختم معبّى، وبيطلع أول القائمة. المحادثة اللي ماشية مع المساعد ما إلها ختم، بس علامة القلم قبل آخر رسالة إذا هو اللي كتبها. المحدد: خلفية غائرة.</div>
+
+    <div class="cap" style="margin-top:4mm">سطر المحادثة · <span>داكن</span></div>
+    <div class="frame u dk">
+      <div class="cv urg"><div class="l1"><b>سما ك.</b><span class="m">14:18</span></div><div class="l2"><span>واليوم وجهي عم ينفخ كتير…</span><span class="st rs" style="flex:none">عاجلة</span></div></div>
+      <div class="cv" style="border:0"><div class="l1"><b>دانة ع.</b><span class="m">13:47</span></div><div class="l2"><span class="nib" style="flex:none"><svg class="i"><use href="#i-nib"/></svg></span><span>تم الحجز · الثلاثاء 17:30</span></div></div>
+    </div>
+  </div>
+
+  <div class="ab" style="right:107mm;top:20mm;width:84mm">
+    <div class="cap">الرسائل · <span>مين كتب؟ فاتح</span></div>
+    <div class="frame lt u lt" style="padding:14px 14px 16px;background:var(--bg)">
+      <div class="msgs">
+        <div class="dayd">اليوم</div>
+        <div class="mg pt"><div class="bx">بدي احجز ليزر إبط يوم الخميس العصر<div class="tm2">13:44</div></div></div>
+        <div class="mg as"><div class="bx"><div class="who"><svg class="i sm"><use href="#i-nib"/></svg>المساعد</div>عنا موعدين الخميس مع باسل: <span class="m">16:00</span> أو <span class="m">17:30</span>. الجلسة <span class="m">25$</span> و<span class="m">15</span> دقيقة.<div class="tm2">13:44</div></div></div>
+        <div class="mg pt"><div class="bx" style="display:flex;align-items:center;gap:8px"><svg class="i sm"><use href="#i-play"/></svg><span style="flex:1;height:14px;background:repeating-linear-gradient(90deg,var(--ink2) 0 2px,transparent 2px 5px);opacity:.55"></span><span class="m s2" style="font-size:11.5px">0:09</span></div><div class="tm2" style="margin:2px 12px 0">13:45 · «17:30 أحسن»</div></div>
+        <div class="sysl"><svg class="i"><use href="#i-hand"/></svg>سارة استلمت المحادثة · <span class="m">13:46</span></div>
+        <div class="mg sf"><div class="bx"><div class="who">سارة · الاستقبال</div>أهلاً دانة، ثبّتلك الموعد الخميس <span class="m">17:30</span><div class="tm2">13:47</div></div></div>
+      </div>
+    </div>
+    <div class="note"><b style="color:#1A1C1E">المريض:</b> تعبئة غائرة، من جهة اليمين. <b style="color:#2547B0">المساعد:</b> ورقة بخط أزرق على طرفها واسمه بالأزرق. <b style="color:#1A1C1E">الموظف:</b> ورقة بحد حبر واسمه. أحداث النظام سطر صغير بالنص. الرسالة الصوتية بتبيّن النص المفرّغ تحتها.</div>
+  </div>
+
+  <div class="ab" style="left:14mm;top:20mm;width:90mm">
+    <div class="cap">ملخص التحويل · <span>كتبه المساعد</span></div>
+    <div class="frame lt u lt" style="padding:12px;background:var(--paper)">
+      <div class="sum"><div class="h"><svg class="i sm"><use href="#i-nib"/></svg>ملخص لحظة التحويل · <span class="m">14:18</span></div><b style="font-weight:600">السبب:</b> علامة خطيرة بعد تقشير كيميائي أمس.<br>انبعتت رسالة الطوارئ الثابتة. ما في وعد باتصال.</div>
+    </div>
+
+    <div class="cap" style="margin-top:4mm">أسفل المحادثة · <span>تلات حالات</span></div>
+    <div class="frame lt u lt" style="background:var(--paper)">
+      <div class="composer" style="border:0;padding:12px 14px">
+        <div class="lb">1 · المساعد ماسك المحادثة</div>
+        <div class="wbar"><svg class="i sm"><use href="#i-nib"/></svg><span style="color:var(--blue);font-weight:600">المساعد عم يرد</span><span style="flex:1"></span></div>
+        <span class="b o" style="width:100%"><svg class="i sm"><use href="#i-hand"/></svg>استلام المحادثة</span>
+      </div>
+      <div class="composer" style="padding:12px 14px">
+        <div class="lb">2 · الموظف ماسك المحادثة</div>
+        <div class="wbar"><svg class="i sm"><use href="#i-clock"/></svg>نافذة واتساب: باقي <span class="m">23:12</span><div class="bar"><i style="width:96%"></i></div></div>
+        <div style="display:flex;gap:8px"><div class="f" style="flex:1"><div class="fv ph">اكتبي رد…</div></div><span class="b p" style="height:38px"><svg class="i sm"><use href="#i-send"/></svg>إرسال</span></div>
+        <span class="b t sm" style="align-self:flex-start">رجّعها للمساعد</span>
+      </div>
+      <div class="composer" style="padding:12px 14px">
+        <div class="lb">3 · النافذة مسكّرة (بعد 24 ساعة)</div>
+        <div class="wbar" style="color:var(--amber)"><svg class="i sm"><use href="#i-lock"/></svg>مرّت 24 ساعة على آخر رسالة من المريض. واتساب بيسمح بقالب بس.</div>
+        <div style="display:flex;gap:8px"><div class="f" style="flex:1"><div class="fv">متابعة من الفريق<svg class="i sm s2"><use href="#i-chev" transform="rotate(-90 12 12)"/></svg></div></div><span class="b p" style="height:38px">إرسال القالب</span></div>
+      </div>
+    </div>
+    <div class="note">العدّاد بيصير كهرماني بآخر ساعتين من النافذة (FR-WA-09).</div>
+  </div>
+
+  <div class="ft"><span>المكوّنات</span><span class="mono">7 / 10</span></div>
+</section>
+
+<!-- =====================================================================
+     PAGE 8 · components 3: bookings
+     ===================================================================== -->
+<section class="page">
+  <div class="hd"><span><b>CLN-UIS-001</b> · المكوّنات ٣: الحجوزات</span><span class="mono">REV A</span></div>
+
+  <div class="ab" style="right:14mm;top:20mm;width:118mm">
+    <div class="cap">دفتر اليوم · <span>فاتح</span></div>
+    <div class="frame lt u lt" style="padding:12px 16px 6px;background:var(--paper)">
+      <div class="sec"><span class="lb">الأحد 6 كانون الأول · 7 حجوزات</span><span class="acc">كل الأطباء</span></div>
+      <div class="lg-row"><div class="tm">11:00<span>11:45</span></div><div class="bd"><div class="tt"><b>هبة س.</b><small>تقشير كيميائي · د. ريم</small></div><span class="st ok">حضرت</span></div></div>
+      <div class="lg-row"><div class="tm">12:30<span>13:30</span></div><div class="bd"><div class="tt"><b>نور م.</b><small>ليزر جسم كامل · باسل</small></div><span class="nib"><svg class="i"><use href="#i-nib"/></svg></span><span class="st r">ما حضرت</span></div></div>
+      <div class="lg-row"><div class="tm">13:30<span>14:00</span></div><div class="bd"><div class="tt"><b>رنا ح.</b><small>فيلر شفايف · د. ريم</small></div><span class="st w">بدون نتيجة</span></div></div>
+      <div class="nowl"><span class="t">14:20</span><i class="d"></i><span class="ln"></span></div>
+      <div class="lg-row"><div class="tm">16:00<span>16:15</span></div><div class="bd"><div class="tt"><b>لينا ح. <span class="s2" style="font-weight:400">· لبنتها سلمى</span></b><small>ليزر إبط · باسل</small></div><span class="nib"><svg class="i"><use href="#i-nib"/></svg></span><span class="st ok"><svg class="i"><use href="#i-check"/></svg>مؤكد</span></div></div>
+      <div class="lg-row" style="border:0"><div class="tm">17:30<span>17:45</span></div><div class="bd"><div class="tt"><b>دانة ع.</b><small>ليزر إبط · باسل</small></div><span class="nib"><svg class="i"><use href="#i-nib"/></svg></span><span class="st n">بانتظار التأكيد</span></div></div>
+    </div>
+    <div class="note">الهامش فيه البداية والنهاية بخط ثابت العرض، والخط المزدوج بيفصله. خط «هلق» حبر، مو أحمر، لأنو الأحمر للعاجل. علامة القلم = حجزه المساعد. المواعيد الماضية بلا نتيجة بتاخد ختم كهرماني لحد ما ينسجّل الحضور.</div>
+  </div>
+
+  <div class="ab" style="right:138mm;top:20mm;width:70mm">
+    <div class="cap">درج الحجز · <span>فاتح</span></div>
+    <div class="frame lt u lt" style="padding:16px 18px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--edge)">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between"><div><div style="font:600 17px/24px 'IBM Plex Sans Arabic'">رنا ح.</div><div class="m s2" style="font-size:12.5px;text-align:right">+963 944 210 117</div></div><svg class="i s2"><use href="#i-x"/></svg></div>
+      <div class="kv" style="margin-top:12px"><span>الخدمة</span>فيلر شفايف<span>الطبيب</span>د. ريم حداد<span>الوقت</span><span style="color:var(--ink)">الأحد <span class="m">13:30 – 14:00</span></span><span>السعر</span><span class="m" style="color:var(--ink)">150$</span><span>الرمز</span><span class="m" style="color:var(--ink)">LM-0207</span><span>حجزه</span><span class="nib" style="font-size:13px"><svg class="i"><use href="#i-nib"/></svg>المساعد · من واتساب</span></div>
+      <div style="border-top:1px solid var(--rule);margin:14px 0 10px"></div>
+      <div class="lb" style="margin-bottom:8px">الموعد مرق. شو صار؟</div>
+      <div style="display:flex;gap:8px"><span class="b o" style="flex:1"><svg class="i sm" style="color:var(--green)"><use href="#i-check"/></svg>حضرت</span><span class="b o" style="flex:1"><svg class="i sm" style="color:var(--red)"><use href="#i-x"/></svg>ما حضرت</span></div>
+      <div style="display:flex;gap:14px;margin-top:12px"><span class="b t sm" style="padding:0">تغيير الموعد</span><span class="b t sm" style="padding:0">إلغاء</span></div>
+    </div>
+  </div>
+
+  <div class="ab" style="left:14mm;top:20mm;width:69mm">
+    <div class="cap">الأسبوع · <span>تفصيل خلية</span></div>
+    <div class="frame lt u lt" style="padding:12px;background:var(--paper)">
+      <div style="display:grid;grid-template-columns:34px 1fr 1fr;border-top:1px solid var(--rule)">
+        <div class="m s3" style="font-size:11px;padding-top:4px;text-align:right">16:00</div>
+        <div style="border-right:1px solid var(--rule);padding:4px"><div style="background:var(--sunk);border-radius:3px;padding:4px 6px;font-size:11.5px;line-height:15px;box-shadow:inset -3px 0 0 var(--blue-line)"><b style="font-weight:600">لينا ح.</b><br><span class="s2">ليزر · باسل</span></div></div>
+        <div style="border-right:1px solid var(--rule);padding:4px"></div>
+        <div class="m s3" style="font-size:11px;padding-top:4px;text-align:right;border-top:1px solid var(--rule)">17:00</div>
+        <div style="border-right:1px solid var(--rule);border-top:1px solid var(--rule);padding:4px"><div style="background:var(--sunk);border-radius:3px;padding:4px 6px;font-size:11.5px;line-height:15px;box-shadow:inset -3px 0 0 var(--ink)"><b style="font-weight:600">ميس ك.</b><br><span class="s2">تقشير · د. ريم</span></div></div>
+        <div style="border-right:1px solid var(--rule);border-top:1px solid var(--rule);padding:4px"><div style="height:40px;border-radius:3px;background:repeating-linear-gradient(135deg,var(--rule) 0 1.5px,transparent 1.5px 6px);display:grid;place-items:center;font-size:11px;color:var(--ink2)">إجازة</div></div>
+      </div>
+    </div>
+    <div class="note">الحجز بالأسبوع: تعبئة غائرة وخط على طرفه. أزرق = حجزه المساعد، حبر = حجزه الفريق. الإجازة والعطلة: خطوط مائلة بلون السطر.</div>
+
+    <div class="cap" style="margin-top:4mm">تأكيد الحجز بواتساب · <span>شو بنقدر نتحكم فيه</span></div>
+    <div class="frame lt u lt" style="padding:12px;background:var(--sunk)">
+      <div style="background:var(--paper);border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:19px;box-shadow:inset 0 0 0 1px var(--rule)">
+        <b style="font-weight:600">تأكيد الحجز</b><br>
+        <div class="kv" style="font-size:12px;gap:2px 12px;margin-top:4px"><span>الخدمة</span>ليزر إبط<span>الطبيب</span>باسل خوري<span>الموعد</span><span style="color:var(--ink)">الخميس <span class="m">10/12 · 17:30</span></span><span>السعر</span><span class="m" style="color:var(--ink)">25$</span></div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:6px"><span class="b o sm" style="flex:1;background:var(--paper)">تأكيد</span><span class="b o sm" style="flex:1;background:var(--paper)">تعديل</span></div>
+    </div>
+    <div class="note">واتساب بيرسم الفقاعة والأزرار بطريقته؛ نحنا منحدد بس الترتيب: نفس ترتيب الحقول بالدرج، وأزرار بكلمة وحدة.</div>
+  </div>
+
+  <div class="ft"><span>المكوّنات</span><span class="mono">8 / 10</span></div>
+</section>
+
+<!-- =====================================================================
+     PAGE 9 · components 4: report, states, feedback
+     ===================================================================== -->
+<section class="page">
+  <div class="hd"><span><b>CLN-UIS-001</b> · المكوّنات ٤: التقرير والحالات والرسائل</span><span class="mono">REV A</span></div>
+
+  <div class="ab" style="right:14mm;top:20mm;width:138mm">
+    <div class="cap">التقرير · <span>رأس النظرة العامة، فاتح</span></div>
+    <div class="frame lt u lt" style="padding:18px 22px 14px;background:var(--paper)">
+      <div class="sec" style="margin-bottom:10px"><span class="lb">تقرير الأسبوع · 30 تشرين الثاني – 6 كانون الأول</span><div class="ut" style="border:0;gap:14px"><div class="on" style="padding:0 0 4px">الأسبوع</div><div style="padding:0 0 4px">الشهر</div></div></div>
+      <div class="report">هالأسبوع حكى مع المركز <span class="n">186</span> مريض. المساعد خلّص <span class="n bl">87%</span> منهن لحاله، وحجز <span class="n bl">24</span> موعد، <span class="n">9</span> منهن برّا ساعات الدوام. ما حضر <span class="n rd">3</span>.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:14px;border-top:1px solid var(--rule)">
+        <div style="padding:10px 0 0 12px;border-left:1px solid var(--rule)"><div class="lb">تحوّلت للفريق</div><div class="m" style="font:500 22px/30px 'IBM Plex Mono';text-align:right">24</div><div class="s2" style="font-size:12px">منهن 2 عاجلة · أسرع استلام 1 د</div></div>
+        <div style="padding:10px 12px 0;border-left:1px solid var(--rule)"><div class="lb">ما عرف يجاوب</div><div class="m" style="font:500 22px/30px 'IBM Plex Mono';text-align:right">7</div><div class="s2" style="font-size:12px"><u>4 أسئلة</u> بتنحل بالمعرفة</div></div>
+        <div style="padding:10px 12px 0"><div class="lb">تكلفة المساعد</div><div class="m" style="font:500 22px/30px 'IBM Plex Mono';text-align:right">$6.10</div><div class="s2" style="font-size:12px">0.25$ للحجز الواحد</div></div>
+      </div>
+    </div>
+    <div class="note">الجملة بتنكتب من قالب ثابت بأرقام حقيقية، مو من النموذج (W-04). الرقم الأزرق = شي عمله المساعد، الأحمر = شي بدو انتباه. تحت الجملة تلات أرقام بس، بسطر واحد بفواصل، بلا بطاقات.</div>
+
+    <div class="cap" style="margin-top:4mm">الحالات · <span>فاضي، تحميل، خطأ</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm">
+      <div class="frame lt u lt" style="padding:12px 14px;background:var(--paper);height:47mm">
+        <div class="lb">المحادثات</div>
+        <div class="empty" style="margin-top:8px"><b style="font-weight:600;font-size:13.5px">لسا ما في محادثات</b><span class="s2" style="font-size:12px;line-height:17px">أول ما يبعت مريض على <span class="m">+963 11 612 3456</span> بتظهر هون.</span><span class="b o sm">جرّب المساعد</span></div>
+      </div>
+      <div class="frame lt u lt" style="padding:12px 14px;background:var(--paper);height:47mm">
+        <div class="lb">الحجوزات</div>
+        <div style="display:flex;flex-direction:column;gap:0;margin-top:8px">
+          <div style="display:flex;gap:10px;height:34px;align-items:center;border-bottom:1px solid var(--rule)"><i class="skel" style="width:34px"></i><i class="skel" style="flex:1"></i></div>
+          <div style="display:flex;gap:10px;height:34px;align-items:center;border-bottom:1px solid var(--rule)"><i class="skel" style="width:34px"></i><i class="skel" style="width:60%"></i></div>
+          <div style="display:flex;gap:10px;height:34px;align-items:center"><i class="skel" style="width:34px"></i><i class="skel" style="width:75%"></i></div>
+        </div>
+      </div>
+      <div class="frame lt u lt" style="padding:12px 14px;background:var(--paper);height:47mm">
+        <div class="lb">الحجوزات</div>
+        <div class="empty" style="margin-top:8px"><b style="font-weight:600;font-size:13.5px">ما قدرنا نحمّل الحجوزات</b><span class="s2" style="font-size:12px;line-height:17px">جرّب كمان مرة. إذا تكرر، ابعت للدعم الرمز <span class="m">E-BK-503</span>.</span><span class="b o sm"><svg class="i sm"><use href="#i-retry"/></svg>إعادة المحاولة</span></div>
+      </div>
+    </div>
+    <div class="note">التحميل سطور رمادية بشكل المحتوى نفسه، بلا دوّارة. الفاضي والخطأ: جملة بتقول ليش، وزر للخطوة الجاية (NFR-USE-06).</div>
+  </div>
+
+  <div class="ab" style="left:14mm;top:20mm;width:116mm">
+    <div class="cap">الشريط العاجل · <span>بيطلع بكل الصفحات</span></div>
+    <div class="frame lt u lt" style="background:var(--paper)">
+      <div class="banner"><svg class="i"><use href="#i-alert"/></svg><span style="flex:1"><b style="font-weight:600">محادثة عاجلة بانتظار موظف</b> · سما ك. · منذ <span class="m">2</span> د</span><span class="b p sm">فتح</span></div>
+    </div>
+    <div class="note">بيضل لحد ما حدا يستلم. معه صوت تنبيه مرة وحدة، وتصعيد للمالكة بعد 10 دقايق.</div>
+
+    <div class="cap" style="margin-top:4mm">الرسالة السريعة · <span>فاتح</span></div>
+    <div class="frame lt u lt" style="padding:12px;background:var(--bg)"><div class="toast"><svg class="i"><use href="#i-check"/></svg>انسجّل: رنا ح. ما حضرت<b>تراجع</b></div></div>
+    <div class="note">تحت بالنص، 5 ثواني، مع تراجع لكل فعل بينرجع عنه.</div>
+
+    <div class="cap" style="margin-top:4mm">حوار التأكيد · <span>فاتح، للأفعال اللي ما بترجع</span></div>
+    <div class="frame lt u lt" style="padding:16px;background:var(--sunk)">
+      <div class="dlg">
+        <div class="dt">حذف كل بيانات لينا حداد؟</div>
+        <p>رح تنحذف 2 محادثة و41 رسالة وصورة وحدة، وينلغى حجز الأربعاء. ما في تراجع.</p>
+        <div class="f"><span class="fl">اكتبي الرقم للتأكيد</span><div class="fv"><span class="m">+963 944 120 581</span></div></div>
+        <div class="acts"><span class="b dz">حذف نهائي</span><span class="b t">إلغاء</span></div>
+      </div>
+    </div>
+    <div class="note">الحوار بيقول شو بالضبط رح يصير بالأرقام. الزر الأحمر المعبّى بس هون.</div>
+  </div>
+
+  <div class="ft"><span>المكوّنات</span><span class="mono">9 / 10</span></div>
+</section>
+
+<!-- =====================================================================
+     PAGE 10 · mobile, motion, approval
+     ===================================================================== -->
+<section class="page">
+  <div class="hd"><span><b>CLN-UIS-001</b> · الموبايل والحركة والمطلوب منك</span><span class="mono">REV A</span></div>
+
+  <div class="ab" style="right:14mm;top:19mm">
+    <div class="cap">المحادثات · <span>موبايل · فاتح</span></div>
+    <div style="width:184px;height:392px;position:relative">
+      <div style="transform:scale(.56);transform-origin:top right;position:absolute;right:4px;top:4px">
+        <div class="u lt phone">
+          <div class="sbar"><span>14:20</span><span>● ● ●</span></div>
+          <div style="height:3px;background:var(--red-fill)"></div>
+          <div style="padding:12px 16px 4px"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font:600 22px/30px 'IBM Plex Sans Arabic'">المحادثات</h3><svg class="i"><use href="#i-search"/></svg></div>
+          <div class="ut" style="gap:16px;margin-top:6px"><div class="on">الكل<span class="m">41</span></div><div>عاجلة<span class="m">1</span></div><div>بانتظار<span class="m">2</span></div></div></div>
+          <div class="cv urg"><div class="l1"><b>سما ك.</b><span class="m">14:18</span></div><div class="l2"><span>واليوم وجهي عم ينفخ كتير…</span><span class="st rs" style="flex:none">عاجلة</span></div></div>
+          <div class="cv"><div class="l1"><b>فادي ن.</b><span class="m">14:02</span></div><div class="l2"><span>بدي احكي مع حدا</span><span class="st w" style="flex:none">بانتظار موظف</span></div></div>
+          <div class="cv"><div class="l1"><b>دانة ع.</b><span class="m">13:47</span></div><div class="l2"><span class="nib" style="flex:none"><svg class="i"><use href="#i-nib"/></svg></span><span>تم الحجز · الثلاثاء 17:30</span></div></div>
+          <div class="cv"><div class="l1"><b>أحمد ق.</b><span class="m">12:55</span></div><div class="l2"><span>رسالة صوتية · 0:14</span><span class="st n" style="flex:none">مع سارة</span></div></div>
+          <div style="position:absolute;left:0;right:0;bottom:0;height:72px;border-top:1px solid var(--rule);background:var(--bg);display:flex;padding-top:10px">
+            <div style="flex:1;text-align:center;font-size:11px;color:var(--ink2)"><svg class="i" style="margin:0 auto 3px"><use href="#i-report"/></svg>نظرة عامة</div>
+            <div style="flex:1;text-align:center;font-size:11px;color:var(--ink);font-weight:600;position:relative"><i style="position:absolute;top:-11px;left:50%;margin-left:-14px;width:28px;height:2px;background:var(--ink)"></i><svg class="i" style="margin:0 auto 3px"><use href="#i-chat"/></svg>المحادثات</div>
+            <div style="flex:1;text-align:center;font-size:11px;color:var(--ink2)"><svg class="i" style="margin:0 auto 3px"><use href="#i-cal"/></svg>الحجوزات</div>
+          </div>
+          <div class="gest"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ab" style="right:72mm;top:19mm">
+    <div class="cap">المحادثة · <span>موبايل · داكن</span></div>
+    <div style="width:184px;height:392px;position:relative">
+      <div style="transform:scale(.56);transform-origin:top right;position:absolute;right:4px;top:4px">
+        <div class="u dk phone">
+          <div class="sbar"><span>14:21</span><span>● ● ●</span></div>
+          <div style="display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--rule)"><svg class="i"><use href="#i-chevr"/></svg><div style="flex:1"><b style="font-size:16px">دانة ع.</b><div class="m s2" style="font-size:12px;text-align:right">+963 955 301 642</div></div><svg class="i"><use href="#i-phone"/></svg></div>
+          <div class="msgs" style="padding:14px 14px">
+            <div class="mg pt"><div class="bx">بدي احجز ليزر إبط يوم الخميس العصر<div class="tm2">13:44</div></div></div>
+            <div class="mg as"><div class="bx"><div class="who"><svg class="i sm"><use href="#i-nib"/></svg>المساعد</div>عنا موعدين الخميس مع باسل: <span class="m">16:00</span> أو <span class="m">17:30</span>.<div class="tm2">13:44</div></div></div>
+            <div class="sysl"><svg class="i"><use href="#i-hand"/></svg>سارة استلمت · <span class="m">13:46</span></div>
+            <div class="mg sf"><div class="bx"><div class="who">سارة</div>ثبّتلك الموعد الخميس <span class="m">17:30</span><div class="tm2">13:47</div></div></div>
+          </div>
+          <div class="composer" style="position:absolute;left:0;right:0;bottom:0;padding-bottom:26px">
+            <div class="wbar"><svg class="i sm"><use href="#i-clock"/></svg>باقي <span class="m">23:26</span><div class="bar"><i style="width:97%"></i></div></div>
+            <div style="display:flex;gap:8px"><div class="f" style="flex:1"><div class="fv ph" style="height:44px">اكتبي رد…</div></div><span class="b p" style="height:44px;width:44px;padding:0"><svg class="i"><use href="#i-send"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ab" style="right:131mm;top:20mm;width:64mm">
+    <h2 class="h2">الموبايل</h2>
+    <div class="ar"><ul>
+      <li>تلات تبويبات تحت: النظرة العامة، المحادثات، الحجوزات. الإعدادات من سطح المكتب بس.</li>
+      <li>أهداف اللمس <span class="mono">44</span> عالأقل، والزر الأساسي بعرض الشاشة وارتفاع <span class="mono">48</span>.</li>
+      <li>التبويب المحدد بخط حبر فوقه، بلا كبسولة.</li>
+      <li>التنبيه ← استلام ← رد: <b>تلات كبسات</b> (NFR-USE-04).</li>
+      <li>الداكن بيتبع إعداد الهاتف، والفاتح هو الافتراضي.</li>
+    </ul></div>
+    <h2 class="h2" style="margin-top:4mm">الحركة</h2>
+    <div class="ar"><ul>
+      <li>الدرج بيدخل من اليسار بـ <span class="mono">180ms</span>، والحوار بيظهر بلا حركة كبيرة.</li>
+      <li>الرسالة الجديدة بتظهر بمكانها، والقائمة ما بتنط تحت إيد الموظفة.</li>
+      <li>صوت العاجل مرة وحدة. ما في وميض ولا اهتزاز للشاشة.</li>
+      <li>«المساعد عم يكتب…» نقطة زرقا هادية، مو تلات نقاط بتنط.</li>
+    </ul></div>
+  </div>
+
+  <div class="ab hr" style="left:14mm;width:83mm;top:20mm;border:0"></div>
+  <div class="ab" style="left:14mm;top:20mm;width:84mm">
+    <h2 class="h2">شو اللي ما بنتحكم فيه</h2>
+    <div class="ar">
+      <p><b>واتساب نفسه.</b> المريض بيشوف واجهة واتساب، مو واجهتنا. بنتحكم بس بالكلام، وترتيب الملخص، وأزرار الرد، وصورة الحساب التجاري واسمه. لهيك لغة التصميم هي للوحة التحكم والموبايل تبع الفريق.</p>
+      <p><b>إشعار المناوبة</b> قالب واتساب معتمد: اسم العيادة ورابط بس، بلا أي نص طبي.</p>
+    </div>
+    <div class="hr" style="margin:4mm 0"></div>
+    <h2 class="h2">المطلوب منك</h2>
+    <div class="ar">
+      <p>الموافقة على «دفتر»، أو ملاحظاتك عليه. خصوصاً:</p>
+      <ul>
+        <li>الأزرق للمساعد بس، والزر الأساسي حبر.</li>
+        <li>خط النسخ لجملة التقرير.</li>
+        <li>الأختام بدل الكبسولات.</li>
+        <li>الفاتح افتراضي.</li>
+      </ul>
+      <p>بعد الموافقة منصمّم الشاشات بالترتيب: المحادثات، الحجوزات، النظرة العامة، الإعدادات، اختبار المساعد، وبعدين الموبايل.</p>
+    </div>
+  </div>
+
+  <div class="ft"><span>الموبايل والحركة</span><span class="mono">10 / 10</span></div>
+</section>
+
+</body>
+</html>
