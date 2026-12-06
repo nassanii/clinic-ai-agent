@@ -12,7 +12,8 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 2. **Every sprint ends with a working increment on the server**, something we can show, not just code.
 3. **Vertical slices.** A feature is done when it works from WhatsApp (or the dashboard) down to the database, with tests.
 4. **Safety evals gate the deploy** (SAF-06). From Sprint 6 a failing safety case blocks the release.
-5. **Learning by doing, no vibe coding.** Each step is understood before it is merged; decisions (D1, D2, D3, D6, ADRs) are written into the SDD.
+5. **A screen is done when all its numbered notes work.** Every issue that builds a screen (`S-xx`) is checked against that screen's numbered notes in `UI design.pdf`, not only against the picture.
+6. **Learning by doing, no vibe coding.** Each step is understood before it is merged; decisions (D1, D2, D3, D6, ADRs) are written into the SDD.
 
 ## Sprints at a glance
 
@@ -283,7 +284,7 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 Every ID in the SRS, the SDD, the wireframes and the UI design was checked against the issues:
 
 - **All FR, SAF and BR requirements** have an issue, and every *Must* lands in Sprint 0–11. FR-BK-07 (*Could*) is in Phase 2 on purpose.
-- **All screens S-01 – S-25** are referenced by at least one issue. The wireframes and use cases are covered through the screens and the FRs.
+- **All screens S-01 – S-25** are referenced by at least one issue. The numbered notes inside each screen were checked too, and the details they describe (timers, filters, previews, the patient panel, test alert…) are tasks in the issues. The wireframes and use cases are covered through the screens and the FRs.
 - **Every NFR** has a task or a measured check (#73 performance, #74 security, #75 setup time, #24 reply length and dialects).
 - **Open questions:** Q1 → #75, Q9 → #5, Q10 → #10 (Tech Provider application starts in Sprint 1).
 
