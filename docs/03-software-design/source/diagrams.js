@@ -541,7 +541,7 @@ window.SDD = (function () {
     node3d(g, 196, 4, 230, 86, 'Meta', 'cloud service');
     comp(g, 206, 48, 210, 34, 'WhatsApp Cloud API', 'webhooks · messages · templates');
     node3d(g, 466, 4, 166, 86, 'Clinic computer', 'device');
-    comp(g, 476, 48, 146, 34, 'Browser', 'dashboard · Next.js');
+    comp(g, 476, 48, 146, 34, 'Browser', 'dashboard · React');
     L(g, [[156, 65], [196, 65]]);
     label(g, 176, 56, 'chat', { size: 7.8 });
 

@@ -1,6 +1,6 @@
 # 03 — Software Design
 
-All design work is in one document: **`SDD-v0.3-ar.pdf`** (CLN-SDD-001, Arabic, 50 A4 pages, traces to SRS v0.4).
+All design work is in one document: **`SDD-v0.4-ar.pdf`** (CLN-SDD-001, Arabic, 50 A4 pages, traces to SRS v0.4).
 It uses the same format as the other formal design documents: a cover, document control, contents, a list of figures, numbered sections, figures and tables, and an appendix.
 
 | Section | Contents |
@@ -26,4 +26,4 @@ zsh source/build.sh
 
 - Source: `source/sdd.html` (content, styles and the pagination script) and `source/diagrams.js` (every diagram, drawn as SVG).
 - Fonts load from Google Fonts, so the build needs an internet connection.
-- Older versions are kept in `archive/`: v0.1 (the Mermaid draft) and v0.2 (PDF and source).
+- Older versions are kept in `archive/`: v0.1 (the Mermaid draft), v0.2 and v0.3 (PDF and source).
