@@ -3,10 +3,21 @@ name = "clinic-ai-agent"
 version = "0.1.0"
 description = "WhatsApp AI agent for clinics"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "asyncpg>=0.32.0",
+    "fastapi>=0.166.0",
+    "pydantic-settings>=2.16.4",
+    "redis>=8.2.0",
+    "sqlalchemy[asyncio]>=2.1.10",
+    "uvicorn[standard]>=0.56.0",
+]
 
 [dependency-groups]
-dev = ["ruff", "pytest"]
+dev = [
+    "ruff",
+    "pytest",
+    "httpx2>=2.18.1",
+]
 
 [tool.ruff]
 line-length = 100
