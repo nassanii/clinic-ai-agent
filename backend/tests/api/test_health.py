@@ -46,3 +46,13 @@ def test_ready_503_on_real_unreachable_services(client):
     r = client.get("/health/ready")
     assert r.status_code == 503
     assert r.json() == {"status": "down", "db": "down", "redis": "down"}
+
+
+def test_cors_allows_the_dashboard_origin(client):
+    r = client.get("/health", headers={"Origin": "http://localhost:5173"})
+    assert r.headers["access-control-allow-origin"] == "http://localhost:5173"
+
+
+def test_cors_blocks_other_origins(client):
+    r = client.get("/health", headers={"Origin": "https://evil.example"})
+    assert "access-control-allow-origin" not in r.headers
