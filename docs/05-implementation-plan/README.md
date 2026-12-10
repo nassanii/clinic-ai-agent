@@ -1,10 +1,11 @@
 # 05 — Implementation Plan
 
-How we build the Clinic AI Agent: one-week sprints, from an empty app on the server to the MVP and beyond.
+How we build the Clinic AI Agent: sprints of one to three weeks, from an empty app on the server to the MVP and beyond. Each sprint's length comes from a realistic estimate (see [Dates](#dates)).
 
 - **Board:** [Clinic AI Agent · Sprints](https://github.com/users/nassanii/projects/5) (all issues; group by *Milestone* to see sprints)
 - **Milestones:** one per sprint, with the goal and the increment in the description
 - **Layer labels:** every issue says which part of the system it touches: `frontend` (React dashboard), `backend` (FastAPI API and workers), `ai` (LLM, prompts, tools, RAG, evals), `database` (schema, migrations, constraints), `devops` (server, CI/CD, Docker, backups). An issue can have more than one.
+- **Writer labels:** `by:me` means I write it by hand (the AI core and DevOps). `by:ai` means AI writes it and I review it (backend and frontend). An issue with both has a UI written by AI and an AI part written by hand.
 - **Order:** issue titles start with their order inside the sprint (`1.`, `2.`, …); work top to bottom. Tasks inside an issue are in order too.
 - **Issues:** each has tasks, *Done when*, and references to the SRS (`FR-…`, `SAF-…`, `BR-…`), the SDD and the screens (`S-xx`)
 
@@ -21,30 +22,30 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 
 | Sprint | Dates | Goal | Increment at the end | Issues |
 |---|---|---|---|---|
-| [Sprint 0 · Walking skeleton](https://github.com/nassanii/clinic-ai-agent/milestone/1) | 7 Dec 2026 – 13 Dec 2026 | Deploy on day one: an empty app that runs end to end on the server, with HTTPS and CI/CD. | `https://api.<domain>/health` and `https://app.<domain>` are live. Every push to `main` is tested and deployed automatically. | #1–#9 |
-| [Sprint 1 · WhatsApp in and out](https://github.com/nassanii/clinic-ai-agent/milestone/2) | 14 Dec 2026 – 20 Dec 2026 | A real WhatsApp message reaches our server, is stored once, and gets a reply. | Message the test number on WhatsApp → the message is saved → a fixed reply comes back. | #10–#16 |
-| [Sprint 2 · The agent answers from clinic data](https://github.com/nassanii/clinic-ai-agent/milestone/3) | 21 Dec 2026 – 27 Dec 2026 | The fixed reply becomes the AI agent: it answers in the patient's dialect, with facts only from the clinic's data. | Ask «قديش سعر الليزر لكامل الجسم؟» on WhatsApp → the agent answers with the real price and the active offer. | #17–#24 |
-| [Sprint 3 · Knowledge base (RAG)](https://github.com/nassanii/clinic-ai-agent/milestone/4) | 28 Dec 2026 – 3 Jan 2027 | The agent answers from the clinic's own files and FAQs, and says «ما بعرف» instead of inventing. | Upload a preparation PDF → ask about it on WhatsApp → grounded answer; an unknown question is recorded. | #25–#30 |
-| [Sprint 4 · Booking on WhatsApp](https://github.com/nassanii/clinic-ai-agent/milestone/5) | 4 Jan 2027 – 10 Jan 2027 | A patient books a real appointment from the first message, and only after tapping «تأكيد». | The S-22 flow works end to end: price → day → slot list → «لمين الموعد؟» → summary → تأكيد → LM-xxxx. | #31–#37, #97 |
-| [Sprint 5 · Log in and see it in the dashboard](https://github.com/nassanii/clinic-ai-agent/milestone/6) | 11 Jan 2027 – 17 Jan 2027 | Close the core loop: what happens on WhatsApp shows up in the dashboard for the right people. | Reem signs up, invites Sara; both see the WhatsApp conversations and today's bookings. ⭐ Portfolio demo point. | #38–#43 |
+| [Sprint 0 · Walking skeleton](https://github.com/nassanii/clinic-ai-agent/milestone/1) | 7 Dec 2026 – 20 Dec 2026 | Deploy on day one: an empty app that runs end to end on the server, with HTTPS and CI/CD. | `https://api.<domain>/health` and `https://app.<domain>` are live. Every push to `main` is tested and deployed automatically. | #1–#9 |
+| [Sprint 1 · WhatsApp in and out](https://github.com/nassanii/clinic-ai-agent/milestone/2) | 21 Dec 2026 – 3 Jan 2027 | A real WhatsApp message reaches our server, is stored once, and gets a reply. | Message the test number on WhatsApp → the message is saved → a fixed reply comes back. | #10–#16 |
+| [Sprint 2 · The agent answers from clinic data](https://github.com/nassanii/clinic-ai-agent/milestone/3) | 4 Jan 2027 – 17 Jan 2027 | The fixed reply becomes the AI agent: it answers in the patient's dialect, with facts only from the clinic's data. | Ask «قديش سعر الليزر لكامل الجسم؟» on WhatsApp → the agent answers with the real price and the active offer. | #17–#24 |
+| [Sprint 3 · Knowledge base (RAG)](https://github.com/nassanii/clinic-ai-agent/milestone/4) | 18 Jan 2027 – 7 Feb 2027 | The agent answers from the clinic's own files and FAQs, and says «ما بعرف» instead of inventing. | Upload a preparation PDF → ask about it on WhatsApp → grounded answer; an unknown question is recorded. | #25–#30 |
+| [Sprint 4 · Booking on WhatsApp](https://github.com/nassanii/clinic-ai-agent/milestone/5) | 8 Feb 2027 – 21 Feb 2027 | A patient books a real appointment from the first message, and only after tapping «تأكيد». | The S-22 flow works end to end: price → day → slot list → «لمين الموعد؟» → summary → تأكيد → LM-xxxx. | #31–#37, #97 |
+| [Sprint 5 · Log in and see it in the dashboard](https://github.com/nassanii/clinic-ai-agent/milestone/6) | 22 Feb 2027 – 28 Feb 2027 | Close the core loop: what happens on WhatsApp shows up in the dashboard for the right people. | Reem signs up, invites Sara; both see the WhatsApp conversations and today's bookings. ⭐ Portfolio demo point. | #38–#43 |
 | ⭐ | | **Portfolio demo point** (end of Sprint 5) | WhatsApp → agent → booking → dashboard works end to end. Good moment to start applying for jobs. | |
-| [Sprint 6 · Safety and handoff](https://github.com/nassanii/clinic-ai-agent/milestone/7) | 18 Jan 2027 – 24 Jan 2027 | The agent knows when to stop: emergencies, medical questions and «بدي موظف» reach a human who can take over. | An emergency message gets the fixed reply before any LLM call and lights the red bar; Sara takes over and replies from the dashboard. | #44–#49 |
-| [Sprint 7 · On-duty alerts, templates and the 24-hour window](https://github.com/nassanii/clinic-ai-agent/milestone/8) | 25 Jan 2027 – 31 Jan 2027 | Urgent cases reach a real phone at night, and nobody breaks WhatsApp's 24-hour rule. | An urgent message at 23:41 → on-duty phone gets the alert → opens the link → takes over on the phone (S-25). | #50–#54 |
-| [Sprint 8 · Reminders, reschedule and cancel](https://github.com/nassanii/clinic-ai-agent/milestone/9) | 1 Feb 2027 – 7 Feb 2027 | Bookings stay alive: reminders go out, and patients can move or cancel within the clinic's rules. | The S-23 flow: reminder → «تغيير الموعد» → new slot → تأكيد; a late cancel goes to staff. | #55–#59 |
-| [Sprint 9 · Clinic settings and knowledge in the dashboard](https://github.com/nassanii/clinic-ai-agent/milestone/10) | 8 Feb 2027 – 14 Feb 2027 | A clinic owner can set everything up from the dashboard, without us touching the database. | Reem edits services, hours and rules, uploads a file, and the agent's answers change right after saving. | #60–#64 |
-| [Sprint 10 · Go-live: playground, checklist, WhatsApp connect](https://github.com/nassanii/clinic-ai-agent/milestone/11) | 15 Feb 2027 – 21 Feb 2027 | A new clinic can go from sign-up to a live assistant by itself. | New clinic: settings → playground test → checklist all green → connect WhatsApp → switch on. | #65–#70 |
-| [Sprint 11 · MVP release 🚩](https://github.com/nassanii/clinic-ai-agent/milestone/12) | 22 Feb 2027 – 28 Feb 2027 | Release v1.0 to the 3 pilot clinics, meeting the SRS definition of done. | Production is live and separate from staging. 🚩 MVP: the SRS definition of done passes for 3 real clinics. | #71–#76 |
+| [Sprint 6 · Safety and handoff](https://github.com/nassanii/clinic-ai-agent/milestone/7) | 1 Mar 2027 – 14 Mar 2027 | The agent knows when to stop: emergencies, medical questions and «بدي موظف» reach a human who can take over. | An emergency message gets the fixed reply before any LLM call and lights the red bar; Sara takes over and replies from the dashboard. | #44–#49 |
+| [Sprint 7 · On-duty alerts, templates and the 24-hour window](https://github.com/nassanii/clinic-ai-agent/milestone/8) | 15 Mar 2027 – 21 Mar 2027 | Urgent cases reach a real phone at night, and nobody breaks WhatsApp's 24-hour rule. | An urgent message at 23:41 → on-duty phone gets the alert → opens the link → takes over on the phone (S-25). | #50–#54 |
+| [Sprint 8 · Reminders, reschedule and cancel](https://github.com/nassanii/clinic-ai-agent/milestone/9) | 22 Mar 2027 – 28 Mar 2027 | Bookings stay alive: reminders go out, and patients can move or cancel within the clinic's rules. | The S-23 flow: reminder → «تغيير الموعد» → new slot → تأكيد; a late cancel goes to staff. | #55–#59 |
+| [Sprint 9 · Clinic settings and knowledge in the dashboard](https://github.com/nassanii/clinic-ai-agent/milestone/10) | 29 Mar 2027 – 4 Apr 2027 | A clinic owner can set everything up from the dashboard, without us touching the database. | Reem edits services, hours and rules, uploads a file, and the agent's answers change right after saving. | #60–#64 |
+| [Sprint 10 · Go-live: playground, checklist, WhatsApp connect](https://github.com/nassanii/clinic-ai-agent/milestone/11) | 5 Apr 2027 – 18 Apr 2027 | A new clinic can go from sign-up to a live assistant by itself. | New clinic: settings → playground test → checklist all green → connect WhatsApp → switch on. | #65–#70 |
+| [Sprint 11 · MVP release 🚩](https://github.com/nassanii/clinic-ai-agent/milestone/12) | 19 Apr 2027 – 2 May 2027 | Release v1.0 to the 3 pilot clinics, meeting the SRS definition of done. | Production is live and separate from staging. 🚩 MVP: the SRS definition of done passes for 3 real clinics. | #71–#76 |
 | 🚩 | | **MVP line** | Everything above is the MVP: all SRS *Must* requirements and the definition of done (SRS §8). Everything below builds on top of it. | |
-| [Sprint 12 · Voice, media and delivery status](https://github.com/nassanii/clinic-ai-agent/milestone/13) | 1 Mar 2027 – 7 Mar 2027 | First increment on top of the MVP: the agent handles voice notes, images and unsupported types. | A voice note is understood and repeated back; images are stored for staff; message ticks show delivery. | #77–#80 |
-| [Sprint 13 · Insights and manual bookings](https://github.com/nassanii/clinic-ai-agent/milestone/14) | 8 Mar 2027 – 14 Mar 2027 | The clinic learns from the data: analytics, action-needed list, unanswered questions, attendance. | Overview shows each number next to the clinic's usual range; staff book walk-ins and mark attendance. | #81–#85 |
-| [Sprint 14 · Platform admin and AI quality](https://github.com/nassanii/clinic-ai-agent/milestone/15) | 15 Mar 2027 – 21 Mar 2027 | Run the platform: admin view, offers and retention settings, and better AI quality and cost. | Admin sees clinics, errors and AI cost without patient data; evals judge tone, and prompt caching cuts cost. | #86–#91, #98 |
+| [Sprint 12 · Voice, media and delivery status](https://github.com/nassanii/clinic-ai-agent/milestone/13) | 3 May 2027 – 16 May 2027 | First increment on top of the MVP: the agent handles voice notes, images and unsupported types. | A voice note is understood and repeated back; images are stored for staff; message ticks show delivery. | #77–#80 |
+| [Sprint 13 · Insights and manual bookings](https://github.com/nassanii/clinic-ai-agent/milestone/14) | 17 May 2027 – 23 May 2027 | The clinic learns from the data: analytics, action-needed list, unanswered questions, attendance. | Overview shows each number next to the clinic's usual range; staff book walk-ins and mark attendance. | #81–#85 |
+| [Sprint 14 · Platform admin and AI quality](https://github.com/nassanii/clinic-ai-agent/milestone/15) | 24 May 2027 – 6 Jun 2027 | Run the platform: admin view, offers and retention settings, and better AI quality and cost. | Admin sees clinics, errors and AI cost without patient data; evals judge tone, and prompt caching cuts cost. | #86–#91, #98 |
 | [Phase 2 · Later](https://github.com/nassanii/clinic-ai-agent/milestone/16) | later | Planned after the pilot (SRS §7.2). Not scheduled. | — | #92–#96 |
 
 ## Sprint details
 
 ### Sprint 0 · Walking skeleton
 
-*7 Dec 2026 – 13 Dec 2026*
+*7 Dec 2026 – 20 Dec 2026*
 
 **Goal:** Deploy on day one: an empty app that runs end to end on the server, with HTTPS and CI/CD.  
 **Increment:** `https://api.<domain>/health` and `https://app.<domain>` are live. Every push to `main` is tested and deployed automatically.
@@ -61,7 +62,7 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 
 ### Sprint 1 · WhatsApp in and out
 
-*14 Dec 2026 – 20 Dec 2026*
+*21 Dec 2026 – 3 Jan 2027*
 
 **Goal:** A real WhatsApp message reaches our server, is stored once, and gets a reply.  
 **Increment:** Message the test number on WhatsApp → the message is saved → a fixed reply comes back.
@@ -76,7 +77,7 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 
 ### Sprint 2 · The agent answers from clinic data
 
-*21 Dec 2026 – 27 Dec 2026*
+*4 Jan 2027 – 17 Jan 2027*
 
 **Goal:** The fixed reply becomes the AI agent: it answers in the patient's dialect, with facts only from the clinic's data.  
 **Increment:** Ask «قديش سعر الليزر لكامل الجسم؟» on WhatsApp → the agent answers with the real price and the active offer.
@@ -92,7 +93,7 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 
 ### Sprint 3 · Knowledge base (RAG)
 
-*28 Dec 2026 – 3 Jan 2027*
+*18 Jan 2027 – 7 Feb 2027*
 
 **Goal:** The agent answers from the clinic's own files and FAQs, and says «ما بعرف» instead of inventing.  
 **Increment:** Upload a preparation PDF → ask about it on WhatsApp → grounded answer; an unknown question is recorded.
@@ -106,7 +107,7 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 
 ### Sprint 4 · Booking on WhatsApp
 
-*4 Jan 2027 – 10 Jan 2027*
+*8 Feb 2027 – 21 Feb 2027*
 
 **Goal:** A patient books a real appointment from the first message, and only after tapping «تأكيد».  
 **Increment:** The S-22 flow works end to end: price → day → slot list → «لمين الموعد؟» → summary → تأكيد → LM-xxxx.
@@ -122,7 +123,7 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 
 ### Sprint 5 · Log in and see it in the dashboard
 
-*11 Jan 2027 – 17 Jan 2027*
+*22 Feb 2027 – 28 Feb 2027*
 
 **Goal:** Close the core loop: what happens on WhatsApp shows up in the dashboard for the right people.  
 **Increment:** Reem signs up, invites Sara; both see the WhatsApp conversations and today's bookings. ⭐ Portfolio demo point.
@@ -136,7 +137,7 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 
 ### Sprint 6 · Safety and handoff
 
-*18 Jan 2027 – 24 Jan 2027*
+*1 Mar 2027 – 14 Mar 2027*
 
 **Goal:** The agent knows when to stop: emergencies, medical questions and «بدي موظف» reach a human who can take over.  
 **Increment:** An emergency message gets the fixed reply before any LLM call and lights the red bar; Sara takes over and replies from the dashboard.
@@ -150,7 +151,7 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 
 ### Sprint 7 · On-duty alerts, templates and the 24-hour window
 
-*25 Jan 2027 – 31 Jan 2027*
+*15 Mar 2027 – 21 Mar 2027*
 
 **Goal:** Urgent cases reach a real phone at night, and nobody breaks WhatsApp's 24-hour rule.  
 **Increment:** An urgent message at 23:41 → on-duty phone gets the alert → opens the link → takes over on the phone (S-25).
@@ -163,7 +164,7 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 
 ### Sprint 8 · Reminders, reschedule and cancel
 
-*1 Feb 2027 – 7 Feb 2027*
+*22 Mar 2027 – 28 Mar 2027*
 
 **Goal:** Bookings stay alive: reminders go out, and patients can move or cancel within the clinic's rules.  
 **Increment:** The S-23 flow: reminder → «تغيير الموعد» → new slot → تأكيد; a late cancel goes to staff.
@@ -176,7 +177,7 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 
 ### Sprint 9 · Clinic settings and knowledge in the dashboard
 
-*8 Feb 2027 – 14 Feb 2027*
+*29 Mar 2027 – 4 Apr 2027*
 
 **Goal:** A clinic owner can set everything up from the dashboard, without us touching the database.  
 **Increment:** Reem edits services, hours and rules, uploads a file, and the agent's answers change right after saving.
@@ -189,7 +190,7 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 
 ### Sprint 10 · Go-live: playground, checklist, WhatsApp connect
 
-*15 Feb 2027 – 21 Feb 2027*
+*5 Apr 2027 – 18 Apr 2027*
 
 **Goal:** A new clinic can go from sign-up to a live assistant by itself.  
 **Increment:** New clinic: settings → playground test → checklist all green → connect WhatsApp → switch on.
@@ -203,7 +204,7 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 
 ### Sprint 11 · MVP release 🚩
 
-*22 Feb 2027 – 28 Feb 2027*
+*19 Apr 2027 – 2 May 2027*
 
 **Goal:** Release v1.0 to the 3 pilot clinics, meeting the SRS definition of done.  
 **Increment:** Production is live and separate from staging. 🚩 MVP: the SRS definition of done passes for 3 real clinics.
@@ -217,7 +218,7 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 
 ### Sprint 12 · Voice, media and delivery status
 
-*1 Mar 2027 – 7 Mar 2027*
+*3 May 2027 – 16 May 2027*
 
 **Goal:** First increment on top of the MVP: the agent handles voice notes, images and unsupported types.  
 **Increment:** A voice note is understood and repeated back; images are stored for staff; message ticks show delivery.
@@ -229,7 +230,7 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 
 ### Sprint 13 · Insights and manual bookings
 
-*8 Mar 2027 – 14 Mar 2027*
+*17 May 2027 – 23 May 2027*
 
 **Goal:** The clinic learns from the data: analytics, action-needed list, unanswered questions, attendance.  
 **Increment:** Overview shows each number next to the clinic's usual range; staff book walk-ins and mark attendance.
@@ -242,7 +243,7 @@ How we build the Clinic AI Agent: one-week sprints, from an empty app on the ser
 
 ### Sprint 14 · Platform admin and AI quality
 
-*15 Mar 2027 – 21 Mar 2027*
+*24 May 2027 – 6 Jun 2027*
 
 **Goal:** Run the platform: admin view, offers and retention settings, and better AI quality and cost.  
 **Increment:** Admin sees clinics, errors and AI cost without patient data; evals judge tone, and prompt caching cuts cost.
@@ -289,5 +290,14 @@ Every ID in the SRS, the SDD, the wireframes and the UI design was checked again
 - **All screens S-01 – S-25** are referenced by at least one issue. The numbered notes inside each screen were checked too, and the details they describe (timers, filters, previews, the patient panel, test alert…) are tasks in the issues. The wireframes and use cases are covered through the screens and the FRs.
 - **Every NFR** has a task or a measured check (#73 performance, #74 security, #75 setup time, #24 reply length and dialects).
 - **Open questions:** Q1 → #75, Q9 → #5, Q10 → #10 (Tech Provider application starts in Sprint 1).
+
+## Dates
+
+The dates were planned again on 10 Dec 2026. The first plan gave every sprint one week, which was too short for the issues written by hand.
+
+- **How it was estimated:** each sprint's length depends on how many `by:me` issues it has. These issues decide the pace, because AI cannot write them faster. The `by:ai` issues still take time to review, test and connect.
+- **Working time:** about 6 focused hours a day, 6 days a week. University time is not counted. If studying takes time before March, the dates before then move later.
+- **Job search:** applications start at the demo point (end of Sprint 5). From then on, applications and interviews take about a quarter of the time, so Sprints 6–14 are about 25% longer.
+- **Key dates:** demo point 28 Feb 2027 · MVP 2 May 2027 · Sprint 14 done 6 Jun 2027.
 
 Dates are targets. If a sprint slips, we move the next milestones; we do not skip the increment.
