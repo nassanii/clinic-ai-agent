@@ -1,24 +1,23 @@
-# OS / editors
-.DS_Store
-.vscode/
-.idea/
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Secrets
+# Node / Vite
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Env and secrets
 .env
 .env.*
 !.env.example
 
-# Python
-__pycache__/
-*.pyc
-.venv/
-.pytest_cache/
-.ruff_cache/
-
-# Node
-node_modules/
-.next/
-
-# Local data
-*.sqlite
-backups/
+# OS / editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
