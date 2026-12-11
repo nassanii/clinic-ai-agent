@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     redis_url: str
     app_version: str = "0.1.0"
     git_sha: str = "unknown"
+    # Browser origins allowed to call the API (the dashboard). JSON list in the env.
+    cors_origins: list[str] = ["http://localhost:5173"]
 
 
 @lru_cache

@@ -1,0 +1,84 @@
+/*
+ * Yasmin design tokens (CLN-UIS-001 rev B).
+ * Source: docs/04-ui-design/source/yasmin.css and design-language-revB.pdf.
+ * Screens use these variables only: never a raw hex code, px size or shadow.
+ */
+:root {
+  /* Surfaces */
+  --color-canvas: #f4f6f2; /* app background */
+  --color-surface: #ffffff; /* cards, panes, side nav */
+  --color-subtle: #eef2ec; /* quiet fills: neutral tags, disabled */
+  --color-line: #dfe5dd; /* dividers */
+  --color-line-strong: #c5cec4; /* field and outline-button borders */
+
+  /* Text */
+  --color-text: #1c2823; /* body */
+  --color-text-muted: #52605a; /* secondary */
+  --color-text-subtle: #7d8a83; /* hints, timestamps */
+
+  /* Leaf green: brand and primary actions */
+  --color-leaf-50: #e8f2ec; /* tonal fill, AI bubble, selected nav */
+  --color-leaf-100: #cfe5d8; /* focus ring, tonal border */
+  --color-leaf-300: #8dbfa4;
+  --color-leaf-500: #2f7d5d; /* status dot "ok" */
+  --color-leaf-600: #24654b; /* primary button, active */
+  --color-leaf-700: #1b4f3b; /* text on leaf-50 */
+
+  /* Critical red: urgent, danger */
+  --color-critical: #b93a28; /* text */
+  --color-critical-fill: #c4402d; /* solid fill */
+  --color-critical-tint: #fcebe7; /* background */
+
+  /* Amber: waiting */
+  --color-warning: #94550a;
+  --color-warning-dot: #b8730f;
+  --color-warning-tint: #fcf1de;
+
+  /* Slate blue: info, WhatsApp window */
+  --color-info: #3a5a85;
+  --color-info-light: #5b7daa;
+  --color-info-tint: #eaf0f7;
+
+  /* Duotone icon fill */
+  --color-duo: #e3eae4;
+
+  /* Spacing (4px grid with the half steps the screens use) */
+  --space-1: 4px;
+  --space-2: 6px;
+  --space-3: 8px;
+  --space-4: 10px;
+  --space-5: 12px;
+  --space-6: 14px;
+  --space-7: 16px;
+  --space-8: 18px;
+  --space-9: 24px;
+  --space-10: 32px;
+
+  /* Radius */
+  --radius-xs: 6px; /* tags, checkbox */
+  --radius-sm: 8px; /* small button, segment */
+  --radius-md: 10px; /* button, field, nav item */
+  --radius-lg: 12px; /* large button, cards */
+  --radius-xl: 14px; /* panels */
+  --radius-2xl: 16px; /* message bubbles */
+  --radius-full: 999px;
+
+  /* Shadow */
+  --shadow-pop: 0 1px 2px rgb(28 40 35 / 0.06), 0 10px 28px rgb(28 40 35 / 0.1);
+  --shadow-raised: 0 1px 2px rgb(28 40 35 / 0.1), 0 0 0 1px var(--color-line);
+  --ring-focus: 0 0 0 3px var(--color-leaf-100);
+
+  /* Type */
+  --font-family: 'Readex Pro Variable', 'Readex Pro', sans-serif;
+  --font-size-xs: 12px; /* timestamps */
+  --font-size-sm: 12.5px; /* tags, captions */
+  --font-size-md: 13px; /* secondary text */
+  --font-size-base: 14px; /* body */
+  --font-size-lg: 14.5px; /* list titles, messages */
+  --font-size-xl: 15.5px; /* large button */
+  --font-size-2xl: 19px; /* pane title */
+  --line-height-base: 22px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+}

@@ -1,0 +1,39 @@
+/*
+ * Base styles. RTL rule: use logical properties only
+ * (margin-inline-start, padding-inline, inset-inline-end ...), never left/right.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-block-size: 100%;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  font-weight: var(--font-weight-regular);
+  text-align: start;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Numbers, phone numbers and versions stay left-to-right inside Arabic text */
+.num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-focus);
+}
