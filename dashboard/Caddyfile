@@ -1,0 +1,12 @@
+:8080 {
+	root * /srv
+	encode zstd gzip
+
+	# Hashed files never change: cache them for a year
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	# Any unknown URL returns index.html so React Router can handle it
+	try_files {path} /index.html
+	file_server
+}

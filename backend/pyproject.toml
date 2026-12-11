@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "WhatsApp AI agent for clinics"
 requires-python = ">=3.12"
 dependencies = [
+    "alembic>=1.20.1",
     "asyncpg>=0.32.0",
     "fastapi>=0.166.0",
     "pydantic-settings>=2.16.4",
