@@ -1,0 +1,22 @@
+{
+	email {$ACME_EMAIL}
+}
+
+# ---- Yasmin (clinic AI agent) ----
+yasmin.nassani.me {
+	encode zstd gzip
+	reverse_proxy yasmin-dashboard:8080
+}
+
+api.yasmin.nassani.me {
+	encode zstd gzip
+	reverse_proxy yasmin-api:8000
+}
+
+# ---- Fashion recommender ----
+# Its own Caddy listens on :80 inside Docker (SITE_ADDRESS=:80); TLS is done here.
+# selvedge.nassani.me = the fashion recommender (its old SITE_ADDRESS).
+selvedge.nassani.me {
+	encode zstd gzip
+	reverse_proxy recommender-web:80
+}

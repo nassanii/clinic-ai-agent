@@ -52,8 +52,13 @@ services:
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       REDIS_URL: redis://redis:6379/0
       RUN_MIGRATIONS: "1"
-    ports:
-      - "127.0.0.1:8000:8000" # only the reverse proxy on the server reaches it (#6)
+    # Behind the edge proxy: trust its X-Forwarded-* headers (real client IP, https)
+    command: ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*"]
+    # No ports: only the edge proxy reaches it, over the "edge" network (#6)
+    networks:
+      default:
+      edge:
+        aliases: [yasmin-api]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 10s
@@ -82,8 +87,10 @@ services:
   dashboard:
     image: ghcr.io/nassanii/clinic-dashboard:${TAG:?set TAG to the image tag}
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:8080:8080"
+    networks:
+      default:
+      edge:
+        aliases: [yasmin-dashboard]
     deploy:
       resources:
         limits:
@@ -92,3 +99,7 @@ services:
 volumes:
   pgdata:
   redisdata:
+
+networks:
+  edge:
+    external: true # created by hand; see infra/edge/compose.yaml

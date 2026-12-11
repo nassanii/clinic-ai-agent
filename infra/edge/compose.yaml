@@ -1,0 +1,34 @@
+# Edge proxy shared by every app on the server.
+# It owns ports 80/443, gets HTTPS certificates, and forwards each domain
+# to its app over the "edge" Docker network. Run it from ~/apps/edge.
+name: edge
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # HTTP/3
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env} # Let's Encrypt expiry notices
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data # certificates: never delete this volume
+      - caddy_config:/config
+    networks:
+      - edge
+    deploy:
+      resources:
+        limits:
+          memory: 128m
+
+# Created once by hand: docker network create edge
+networks:
+  edge:
+    external: true
+
+volumes:
+  caddy_data:
+  caddy_config:
