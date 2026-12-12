@@ -30,3 +30,13 @@ jobs:
           tags: |
             ghcr.io/nassanii/clinic-api:${{ github.sha }}
             ghcr.io/nassanii/clinic-api:main
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: dashboard
+          push: true
+          build-args: |
+            VITE_API_URL=https://api.yasmin.nassani.me
+          tags: |
+            ghcr.io/nassanii/clinic-dashboard:${{ github.sha }}
+            ghcr.io/nassanii/clinic-dashboard:main
