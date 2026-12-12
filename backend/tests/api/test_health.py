@@ -56,3 +56,7 @@ def test_cors_allows_the_dashboard_origin(client):
 def test_cors_blocks_other_origins(client):
     r = client.get("/health", headers={"Origin": "https://evil.example"})
     assert "access-control-allow-origin" not in r.headers
+
+
+def test_ci_blocks_merge():
+    assert 1 == 2
