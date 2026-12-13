@@ -3,9 +3,19 @@ name: Deploy
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: "Full commit SHA to deploy (an image tag in GHCR)"
+        required: true
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
 
 jobs:
   build:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -43,6 +53,7 @@ jobs:
 
   deploy:
     needs: build
+    if: always() && (needs.build.result == 'success' || needs.build.result == 'skipped')
     runs-on: ubuntu-latest
     environment: staging
     steps:
@@ -59,7 +70,7 @@ jobs:
             set -e
             cd ~/apps/yasmin
             git pull --ff-only
-            export TAG=${{ github.sha }}
+            export TAG=${{ inputs.sha || github.sha }}
             docker compose -f compose.prod.yaml pull
             docker compose -f compose.prod.yaml up -d
           "
@@ -68,7 +79,7 @@ jobs:
         run: |
           for i in $(seq 1 12); do
             commit=$(curl -fsS https://api.yasmin.nassani.me/health | jq -r .commit || true)
-            if [ "$commit" = "${{ github.sha }}" ]; then echo "Live: $commit"; exit 0; fi
+            if [ "$commit" = "${{ inputs.sha || github.sha }}" ]; then echo "Live: $commit"; exit 0; fi
             echo "Waiting... (got $commit)"; sleep 5
           done
           echo "New version did not go live"; exit 1
