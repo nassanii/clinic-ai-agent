@@ -7,7 +7,11 @@ COPY . .
 # VITE_* values are baked into the JS at build time
 
 ARG VITE_API_URL
-ENV VITE_API_URL=$VITE_API_URL
+ARG VITE_SENTRY_DSN=
+ARG VITE_GIT_SHA=unknown
+ENV VITE_API_URL=$VITE_API_URL \
+    VITE_SENTRY_DSN=$VITE_SENTRY_DSN \
+    VITE_GIT_SHA=$VITE_GIT_SHA
 RUN npm run build
 
 # ---- Stage 2: serve them with Caddy ----
