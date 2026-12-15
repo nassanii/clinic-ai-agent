@@ -7,9 +7,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import create_async_engine
 
+from app.api.debug import router as debug_router
 from app.api.health import router as health_router
 from app.config import Settings, get_settings
 from app.log import setup_logging
+from app.observability import setup_sentry
 
 logger = logging.getLogger(__name__)
 
@@ -18,6 +20,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     """Build the app. Run with: uvicorn app.main:create_app --factory"""
     settings = settings or get_settings()
     setup_logging(settings.log_level)
+    setup_sentry(settings, component="api")
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -42,4 +45,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_credentials=True,
     )
     app.include_router(health_router)
+    if settings.app_env != "production":
+        app.include_router(debug_router)
     return app

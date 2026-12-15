@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     git_sha: str = "unknown"
     # Browser origins allowed to call the API (the dashboard). JSON list in the env.
     cors_origins: list[str] = ["http://localhost:5173"]
+    # Error tracking (#9.4). Empty = Sentry off.
+    sentry_dsn: str | None = None
 
 
 @lru_cache

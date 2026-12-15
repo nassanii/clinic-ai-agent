@@ -47,6 +47,8 @@ jobs:
           push: true
           build-args: |
             VITE_API_URL=https://api.yasmin.nassani.me
+            VITE_SENTRY_DSN=${{ vars.DASHBOARD_SENTRY_DSN }}
+            VITE_GIT_SHA=${{ github.sha }}
           tags: |
             ghcr.io/nassanii/clinic-dashboard:${{ github.sha }}
             ghcr.io/nassanii/clinic-dashboard:main
