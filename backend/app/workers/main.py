@@ -4,6 +4,7 @@ import signal
 
 from app.config import get_settings
 from app.log import setup_logging
+from app.observability import setup_sentry
 
 logger = logging.getLogger(__name__)
 
@@ -13,6 +14,7 @@ IDLE_LOG_SECONDS = 60
 async def run() -> None:
     settings = get_settings()
     setup_logging(settings.log_level)
+    setup_sentry(settings, component="worker")
 
     stop = asyncio.Event()
     loop = asyncio.get_running_loop()
